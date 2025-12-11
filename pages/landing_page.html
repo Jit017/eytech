@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinAssist AI - Smart Loan Solutions</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script type="module"
+        src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+</head>
+
+<body class="bg-background text-text-primary font-inter overflow-x-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60"
+            style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                        AI</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="landing_page.html" class="text-text-primary hover:text-primary transition-smooth">Home</a>
+                    <a href="chat_interface.html"
+                        class="text-text-secondary hover:text-secondary transition-smooth">Chat</a>
+                    <a href="about.html" class="text-text-secondary hover:text-accent transition-smooth">About</a>
+                    <a href="contact_page.html"
+                        class="text-text-secondary hover:text-primary transition-smooth">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative z-10">
+        <section class="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center animate-fade-in-up">
+                <!-- Hero Content -->
+                <div class="mb-8">
+                    <h1 class="text-fluid-4xl font-bold mb-6 leading-tight">
+                        <span class="bg-gradient-primary bg-clip-text text-transparent">AI-Powered Loan</span>
+                        <br />
+                        <span class="text-text-primary">Solutions Made Simple</span>
+                    </h1>
+                    <p class="text-fluid-lg text-text-secondary mb-8 max-w-2xl mx-auto leading-relaxed">
+                        Get instant loan assistance with our intelligent AI chatbot. Compare rates, check eligibility,
+                        and secure your loan in minutes with personalized recommendations tailored to your needs.
+                    </p>
+                </div>
+
+                <!-- Key Benefits -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div
+                            class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow-primary">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Instant Processing</h3>
+                        <p class="text-text-secondary text-sm">Get loan approvals in minutes with our AI-powered
+                            assessment system</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-secondary transition-smooth-slow">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-r from-secondary to-secondary-400 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow-secondary">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Secure & Trusted</h3>
+                        <p class="text-text-secondary text-sm">Bank-grade security with Tata Capital's trusted financial
+                            expertise</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-accent transition-smooth-slow">
+                        <div
+                            class="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow-accent">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">24/7 AI Support</h3>
+                        <p class="text-text-secondary text-sm">Round-the-clock assistance with intelligent loan
+                            recommendations</p>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="space-y-4">
+                    <a href="auth.html"
+                        class="inline-flex items-center px-8 py-4 bg-gradient-primary text-white font-semibold rounded-2xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth-slow transform hover:scale-105 group">
+                        <span>Start Your Loan Journey</span>
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-smooth" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                    <p class="text-text-muted text-sm">No hidden fees • Quick approval • Competitive rates</p>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="mt-16 pt-8 border-t border-white/10">
+                    <p class="text-text-muted text-sm mb-6">Trusted by thousands of customers</p>
+                    <div class="flex items-center justify-center space-x-8 opacity-60">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-xs">TC</span>
+                            </div>
+                            <span class="text-text-secondary text-sm font-medium">Tata Capital</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gradient-accent rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-xs">EY</span>
+                            </div>
+                            <span class="text-text-secondary text-sm font-medium">EY Techathon</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-text-secondary text-sm font-medium">RBI Compliant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Chat Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="auth.html" class="group relative">
+            <div
+                class="w-16 h-16 bg-gradient-primary rounded-full shadow-glow-primary hover:shadow-glow-primary-strong flex items-center justify-center transition-smooth-slow transform hover:scale-110 animate-glow">
+                <svg class="w-8 h-8 text-white group-hover:scale-110 transition-smooth" fill="currentColor"
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                </svg>
+            </div>
+            <!-- Tooltip -->
+            <div
+                class="absolute bottom-full right-0 mb-2 px-3 py-1 bg-surface text-text-primary text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-smooth whitespace-nowrap">
+                Start Your Loan Journey
+            </div>
+            <!-- Pulse Ring -->
+            <div class="absolute inset-0 rounded-full bg-primary animate-ping opacity-20"></div>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-gradient-surface border-t border-white/10 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div
+                            class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                            AI</span>
+                    </div>
+                    <p class="text-text-secondary mb-4 max-w-md">
+                        Revolutionizing loan assistance with AI-powered solutions. Get personalized loan recommendations
+                        and instant approvals with our intelligent chatbot.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-gradient-primary rounded flex items-center justify-center">
+                                <span class="text-white font-bold text-xs">TC</span>
+                            </div>
+                            <span class="text-text-muted text-sm">Powered by Tata Capital</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-text-primary font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="landing_page.html"
+                                class="text-text-secondary hover:text-primary transition-smooth">Home</a></li>
+                        <li><a href="auth.html" class="text-text-secondary hover:text-secondary transition-smooth">Sign
+                                In</a></li>
+                        <li><a href="javascript:void(0)"
+                                class="text-text-secondary hover:text-accent transition-smooth">Loan Calculator</a></li>
+                        <li><a href="javascript:void(0)"
+                                class="text-text-secondary hover:text-primary transition-smooth">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-text-primary font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-text-secondary text-sm">
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>support@finassist.ai</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>1800-123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row items-center justify-between">
+                <p class="text-text-muted text-sm">© 2025 FinAssist AI. All Rights Reserved.</p>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <span class="text-text-muted text-xs">Secured by</span>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-text-muted text-xs">SSL</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 1l3.09 6.26L22 9l-5 4.87L18.18 21 12 17.77 5.82 21 7 13.87 2 9l6.91-1.74L12 1z" />
+                            </svg>
+                            <span class="text-text-muted text-xs">RBI Compliant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript for Enhanced Interactions -->
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation to CTA buttons
+        document.querySelectorAll('a[href="auth.html"]').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const originalText = this.innerHTML;
+                this.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Loading...
+                `;
+
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 1000);
+            });
+        });
+
+        // Parallax effect for floating orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.animate-pulse-slow');
+            const speed = 0.5;
+
+            parallax.forEach((element, index) => {
+                const yPos = -(scrolled * speed * (index + 1) * 0.1);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all benefit cards
+        document.querySelectorAll('.glass-light').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+    <script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - FinAssist AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+
+    <script type="module"
+        src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+    <script src="../js/dataStore.js"></script>
+</head>
+
+<body class="bg-background text-text-primary font-inter overflow-x-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60"
+            style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                        AI</span>
+                    <span class="px-2 py-1 bg-gradient-accent text-white text-xs rounded-full font-medium">Admin</span>
+                </div>
+
+                <!-- Admin Controls -->
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth relative">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 17h5l-5 5-5-5h5zm0 0V7a2 2 0 012-2h4a2 2 0 012 2v4m-10 10H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v10" />
+                            </svg>
+                            <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">AD</span>
+                        </div>
+                        <div class="hidden md:block">
+                            <p class="text-sm font-medium text-text-primary">Admin User</p>
+                            <p class="text-xs text-text-secondary">NBFC Manager</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSidebar()"
+                        class="md:hidden p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Layout -->
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="hidden md:block w-64 glass-light border-r border-white/10 relative z-10">
+            <div class="p-6">
+                <nav class="space-y-2">
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-gradient-primary text-white shadow-glow-primary">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        <span>Chat Sessions</span>
+                    </a>
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Applications</span>
+                    </a>
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 relative z-10">
+            <div class="p-6">
+                <!-- Dashboard Header -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-text-primary mb-2">Admin Dashboard</h1>
+                    <p class="text-text-secondary">Monitor AI performance and customer activity</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-applications">1,247</h3>
+                        <p class="text-text-secondary text-sm">Total Applications</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-secondary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center shadow-glow-secondary">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+8.3%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="approval-rate">68.2%</h3>
+                        <p class="text-text-secondary text-sm">Approval Rate</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-accent transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center shadow-glow-accent">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+15.7%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-disbursed">₹24.8Cr</h3>
+                        <p class="text-text-secondary text-sm">Total Disbursed</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+22.1%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="active-chats">156</h3>
+                        <p class="text-text-secondary text-sm">Active Chat Sessions</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Loan Approvals Chart -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold text-text-primary">Loan Approvals Per Day</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 text-xs bg-primary text-white rounded-lg">7D</button>
+                                <button
+                                    class="px-3 py-1 text-xs text-text-secondary hover:text-text-primary">30D</button>
+                                <button
+                                    class="px-3 py-1 text-xs text-text-secondary hover:text-text-primary">90D</button>
+                            </div>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="approvalsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Application Status Distribution -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">Application Status Distribution</h3>
+                        <div class="h-64">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-500">851</div>
+                                <div class="text-sm text-text-secondary">Approved</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-500">396</div>
+                                <div class="text-sm text-text-secondary">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="glass-light rounded-3xl p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6">Filter Applications</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">City</label>
+                            <select id="city-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Cities</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="pune">Pune</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Loan Type</label>
+                            <select id="loan-type-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Types</option>
+                                <option value="personal">Personal Loan</option>
+                                <option value="home">Home Loan</option>
+                                <option value="auto">Auto Loan</option>
+                                <option value="business">Business Loan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Credit Score Range</label>
+                            <select id="credit-score-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Scores</option>
+                                <option value="800+">800+</option>
+                                <option value="750-799">750-799</option>
+                                <option value="700-749">700-749</option>
+                                <option value="650-699">650-699</option>
+                                <option value="600-649">600-649</option>
+                                <option value="<600">Below 600</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-end">
+                            <button onclick="applyFilters()"
+                                class="w-full px-4 py-2 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Applications Table -->
+                <div class="glass-light rounded-3xl overflow-hidden">
+                    <div class="p-6 border-b border-white/10">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-semibold text-text-primary">Recent Applications</h3>
+                            <div class="flex items-center space-x-2">
+                                <input type="text" placeholder="Search applications..."
+                                    class="px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" />
+                                <button
+                                    class="px-4 py-2 bg-gradient-secondary text-white font-medium rounded-xl hover:shadow-glow-secondary transition-smooth">
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Application
+                                        ID</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Customer
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Loan Type
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Amount</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Credit Score
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Status</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Date</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applications-table-body" class="divide-y divide-white/10">
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security Check
+        const authToken = localStorage.getItem('finassist_admin_token');
+        if (!authToken) {
+            window.location.href = 'login.html';
+        }
+
+        // Initialize components
+        let revenueChart = null;
+        let applications = [];
+
+        async function loadData() {
+            try {
+                // 1. Backend with Auth
+                const res = await fetch("http://localhost:8000/api/applications", {
+                    headers: {
+                        "Authorization": `Bearer ${authToken}`
+                    }
+                });
+
+                if (res.status === 401) {
+                    localStorage.removeItem('finassist_admin_token');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (res.ok) {
+                    applications = await res.json();
+                    console.log("Loaded apps from backend:", applications.length);
+                    // Normalize shape after loading
+                    applications = applications.map(app => ({
+                        id: app.id,
+                        customer: app.customerName || app.applicantName || 'Customer',
+                        phone: app.phone || '',
+                        loanType: app.loanType || 'Personal Loan',
+                        amount: app.amount || app.loanAmount || 0,
+                        creditScore: app.creditScore || 720,
+                        status: app.decision === 'reject' ? 'rejected' : (app.decision || app.status || 'pending'),
+                        date: (app.createdAt || app.disbursementDate || new Date().toISOString()).slice(0, 10),
+                        city: app.city || 'unknown'
+                    }));
+                    return;
+                }
+            } catch (e) { console.error("Backend fetch error", e); }
+
+            // 2. LocalStorage Fallback (Only use if we can't hit backend, but warn)
+            // Ideally Admin data should be secure and NOT in localstorage, but for prototype fallback:
+            try {
+                const local = localStorage.getItem("finassist_applications");
+                if (local) {
+                    applications = JSON.parse(local);
+                    console.log("Loaded apps from localStorage (Fallback!):", applications.length);
+                    updateDashboard();
+                }
+            } catch (e) { }
+        }
+
+        // This function will be called after data is loaded
+        function updateDashboard() {
+            // Normalize shape
+            applications = applications.map(app => ({
+                id: app.id,
+                customer: app.customerName || app.applicantName || 'Customer',
+                phone: app.phone || '',
+                loanType: app.loanType || 'Personal Loan',
+                amount: app.amount || app.loanAmount || 0,
+                creditScore: app.creditScore || 720,
+                status: app.decision === 'reject' ? 'rejected' : (app.decision || app.status || 'pending'),
+                date: (app.createdAt || app.disbursementDate || new Date().toISOString()).slice(0, 10),
+                city: app.city || 'unknown'
+            }));
+        }
+
+        function computeMetrics() {
+            const apps = applications;
+            const total = apps.length;
+            const approved = apps.filter(a => a.status === 'approved').length;
+            const rejected = apps.filter(a => a.status === 'reject' || a.status === 'rejected').length;
+            const docsPending = apps.filter(a => a.status === 'request_docs').length;
+            const approvalRate = total ? Math.round((approved / total) * 1000) / 10 : 0;
+
+            return { total, approved, rejected, docsPending, approvalRate };
+        }
+
+        function buildChartSeries() {
+            const countsByDay = {};
+            const apps = applications;
+            const today = new Date();
+
+            // last 7 days
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const key = d.toISOString().slice(0, 10);
+                countsByDay[key] = 0;
+            }
+
+            apps.forEach(app => {
+                const key = (app.date || '').slice(0, 10);
+                if (countsByDay[key] !== undefined && (app.status === 'approved' || app.status === 'request_docs')) {
+                    countsByDay[key] += 1;
+                }
+            });
+
+            const labels = Object.keys(countsByDay);
+            const approvals = Object.values(countsByDay);
+            return { labels, approvals };
+        }
+
+        // Initialize dashboard
+        async function initializeDashboard() {
+            await loadData();
+            renderApplicationsTable();
+            initializeCharts();
+            updateMetrics();
+        }
+
+        function logout() {
+            localStorage.removeItem('finassist_admin_token');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        initializeDashboard();
+
+        function renderApplicationsTable() {
+            const tbody = document.getElementById('applications-table-body');
+            tbody.innerHTML = '';
+
+            if (!applications.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="px-6 py-6 text-center text-text-secondary">
+                            No real applications yet — chat with FinAssist AI to create some!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            applications.forEach(app => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-surface/50 transition-smooth';
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 text-sm font-medium text-primary">
+                        <a href="#" onclick="viewApplication('${app.id}')" class="hover:underline">${app.id}</a>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div>
+                            <div class="text-sm font-medium text-text-primary">${app.customer}</div>
+                            <div class="text-sm text-text-secondary">${app.phone}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-text-primary">${app.loanType}</td>
+                    <td class="px-6 py-4 text-sm font-medium text-text-primary">₹${app.amount.toLocaleString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-medium ${app.creditScore >= 750 ? 'text-green-500' : app.creditScore >= 650 ? 'text-yellow-500' : 'text-red-500'}">
+                            ${app.creditScore}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusClass(app.status)}">
+                            ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">${formatDate(app.date)}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center space-x-2">
+                            <button onclick="viewApplication('${app.id}')" class="p-1 text-text-secondary hover:text-primary transition-smooth">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                            <button onclick="editApplication('${app.id}')" class="p-1 text-text-secondary hover:text-secondary transition-smooth">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'approved': return 'bg-green-100 text-green-800';
+                case 'rejected': return 'bg-red-100 text-red-800';
+                case 'pending': return 'bg-yellow-100 text-yellow-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function initializeCharts() {
+            // Loan Approvals Chart
+            const approvalsCtx = document.getElementById('approvalsChart').getContext('2d');
+            new Chart(approvalsCtx, {
+                type: 'line',
+                data: {
+                    labels: buildChartSeries().labels,
+                    datasets: [{
+                        label: 'Approvals',
+                        data: buildChartSeries().approvals,
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Status Distribution Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Approved', 'Rejected', 'Pending'],
+                    datasets: [{
+                        data: [851, 396, 150],
+                        backgroundColor: [
+                            '#10B981',
+                            '#EF4444',
+                            '#F59E0B'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#9CA3AF',
+                                padding: 20
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateMetrics() {
+            const { total, approved, rejected, docsPending, approvalRate } = computeMetrics();
+
+            animateCounter('total-applications', total);
+            animateCounter('approval-rate', approvalRate, '%');
+            animateCounter('active-chats', docsPending);
+
+            // Update disbursed amount to sum of approved amounts (rough)
+            const disbursed = dashboardData.applications
+                .filter(a => a.status === 'approved')
+                .reduce((sum, a) => sum + (a.amount || 0), 0);
+            document.getElementById('total-disbursed').textContent = `₹${(disbursed / 10000000).toFixed(1)}Cr`;
+        }
+
+        function animateCounter(elementId, targetValue, suffix = '') {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 2000;
+            const increment = targetValue / (duration / 16);
+            let currentValue = startValue;
+
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue) + suffix;
+            }, 16);
+        }
+
+        function applyFilters() {
+            const city = document.getElementById('city-filter').value;
+            const loanType = document.getElementById('loan-type-filter').value;
+            const creditScore = document.getElementById('credit-score-filter').value;
+
+            // Filter logic would go here
+            console.log('Applying filters:', { city, loanType, creditScore });
+            showNotification('Filters applied successfully!', 'success');
+        }
+
+        function viewApplication(applicationId) {
+            // This would typically open a modal or navigate to a detail page
+            showNotification(`Viewing application ${applicationId}`, 'info');
+        }
+
+        function editApplication(applicationId) {
+            // This would typically open an edit modal
+            showNotification(`Editing application ${applicationId}`, 'info');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-lg z-50 animate-slide-in ${type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+                } text-white`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('animate-slide-out');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Custom animations
+        const style = document.createElement('style');
+        style.textContent = `
+            .animate-slide-in {
+                animation: slide-in 0.3s ease-out;
+            }
+            
+            .animate-slide-out {
+                animation: slide-out 0.3s ease-in;
+            }
+            
+            @keyframes slide-in {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slide-out {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize dashboard on load
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+    <script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+
+</html>

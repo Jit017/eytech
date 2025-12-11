@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinAssist AI - Authentication</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+<script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+</head>
+<body class="bg-background text-text-primary font-inter overflow-x-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40" style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50" style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30" style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60" style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist AI</span>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="flex items-center space-x-4">
+                    <a href="landing_page.html" class="text-text-secondary hover:text-primary transition-smooth flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        <span class="hidden md:block">Back to Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="max-w-md w-full">
+            <!-- Auth Container -->
+            <div class="glass-light rounded-3xl p-8 shadow-glow-primary">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-glow-primary">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-text-primary mb-2">Welcome to FinAssist AI</h1>
+                    <p class="text-text-secondary">Sign in to start your loan journey with AI-powered assistance</p>
+                </div>
+
+                <!-- Auth Toggle -->
+                <div class="flex bg-surface rounded-2xl p-1 mb-8">
+                    <button id="signin-tab" class="flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth bg-gradient-primary text-white shadow-glow-primary">
+                        Sign In
+                    </button>
+                    <button id="signup-tab" class="flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth text-text-secondary hover:text-text-primary">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Sign In Form -->
+                <div id="signin-form" class="auth-form">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="signin-email" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="signin-email" name="email" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" placeholder="Enter your email address" />
+                        </div>
+
+                        <div>
+                            <label for="signin-password" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" id="signin-password" name="password" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth pr-12" placeholder="Enter your password" />
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-muted hover:text-text-primary transition-smooth">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 rounded border-white/20 bg-surface text-primary focus:ring-primary/50 focus:ring-2" />
+                                <span class="ml-2 text-sm text-text-secondary">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-primary hover:text-primary-400 transition-smooth">
+                                Forgot password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth-slow transform hover:scale-105">
+                            Sign In to Start Journey
+                        </button>
+                    </form>
+
+                    <!-- Social Login -->
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-white/10"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-surface text-text-muted">Or continue with</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button class="flex items-center justify-center px-4 py-3 border border-white/10 rounded-xl bg-surface hover:bg-surface-light text-text-secondary hover:text-text-primary transition-smooth">
+                                <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button class="flex items-center justify-center px-4 py-3 border border-white/10 rounded-xl bg-surface hover:bg-surface-light text-text-secondary hover:text-text-primary transition-smooth">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127A22.336 22.336 0 0 0 14.201 3c-2.444 0-4.122 1.492-4.122 4.231v2.355H7.332v3.209h2.753v8.202h3.312z"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="signup-form" class="auth-form hidden">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="signup-firstname" class="block text-sm font-medium text-text-primary mb-2">First Name</label>
+                                <input type="text" id="signup-firstname" name="firstName" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" placeholder="First name" />
+                            </div>
+                            <div>
+                                <label for="signup-lastname" class="block text-sm font-medium text-text-primary mb-2">Last Name</label>
+                                <input type="text" id="signup-lastname" name="lastName" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" placeholder="Last name" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="signup-email" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="signup-email" name="email" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" placeholder="Enter your email address" />
+                        </div>
+
+                        <div>
+                            <label for="signup-phone" class="block text-sm font-medium text-text-primary mb-2">Phone Number</label>
+                            <input type="tel" id="signup-phone" name="phone" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" placeholder="Enter your phone number" />
+                        </div>
+
+                        <div>
+                            <label for="signup-password" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" id="signup-password" name="password" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth pr-12" placeholder="Create a strong password" />
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-muted hover:text-text-primary transition-smooth">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="signup-confirm-password" class="block text-sm font-medium text-text-primary mb-2">Confirm Password</label>
+                            <div class="relative">
+                                <input type="password" id="signup-confirm-password" name="confirmPassword" required class="w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth pr-12" placeholder="Confirm your password" />
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-muted hover:text-text-primary transition-smooth">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <input type="checkbox" id="terms" class="w-4 h-4 mt-1 rounded border-white/20 bg-surface text-primary focus:ring-primary/50 focus:ring-2" required />
+                            <label for="terms" class="ml-3 text-sm text-text-secondary">
+                                I agree to the 
+                                <a href="#" class="text-primary hover:text-primary-400 transition-smooth">Terms of Service</a> 
+                                and 
+                                <a href="#" class="text-primary hover:text-primary-400 transition-smooth">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth-slow transform hover:scale-105">
+                            Create Account & Start Journey
+                        </button>
+                    </form>
+
+                    <!-- Social Login -->
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-white/10"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-surface text-text-muted">Or sign up with</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button class="flex items-center justify-center px-4 py-3 border border-white/10 rounded-xl bg-surface hover:bg-surface-light text-text-secondary hover:text-text-primary transition-smooth">
+                                <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button class="flex items-center justify-center px-4 py-3 border border-white/10 rounded-xl bg-surface hover:bg-surface-light text-text-secondary hover:text-text-primary transition-smooth">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127A22.336 22.336 0 0 0 14.201 3c-2.444 0-4.122 1.492-4.122 4.231v2.355H7.332v3.209h2.753v8.202h3.312z"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="mt-8 pt-6 border-t border-white/10">
+                    <div class="flex items-center justify-center space-x-6 text-xs text-text-muted">
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>256-bit SSL Encryption</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 1l3.09 6.26L22 9l-5 4.87L18.18 21 12 17.77 5.82 21 7 13.87 2 9l6.91-1.74L12 1z"/>
+                            </svg>
+                            <span>RBI Compliant</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <div class="w-4 h-4 bg-gradient-primary rounded flex items-center justify-center">
+                                <span class="text-white font-bold text-xs">TC</span>
+                            </div>
+                            <span>Tata Capital Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Auth tab switching
+        const signinTab = document.getElementById('signin-tab');
+        const signupTab = document.getElementById('signup-tab');
+        const signinForm = document.getElementById('signin-form');
+        const signupForm = document.getElementById('signup-form');
+
+        signinTab.addEventListener('click', () => {
+            // Update tabs
+            signinTab.className = 'flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth bg-gradient-primary text-white shadow-glow-primary';
+            signupTab.className = 'flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth text-text-secondary hover:text-text-primary';
+            
+            // Update forms
+            signinForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        });
+
+        signupTab.addEventListener('click', () => {
+            // Update tabs
+            signupTab.className = 'flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth bg-gradient-primary text-white shadow-glow-primary';
+            signinTab.className = 'flex-1 py-2 px-4 rounded-xl text-sm font-medium transition-smooth text-text-secondary hover:text-text-primary';
+            
+            // Update forms
+            signupForm.classList.remove('hidden');
+            signinForm.classList.add('hidden');
+        });
+
+        // Password visibility toggle
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('button') && e.target.closest('button').getAttribute('type') === 'button') {
+                const button = e.target.closest('button');
+                const input = button.previousElementSibling;
+                
+                if (input && input.type === 'password') {
+                    input.type = 'text';
+                    button.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"/>
+                        </svg>
+                    `;
+                } else if (input && input.type === 'text') {
+                    input.type = 'password';
+                    button.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    `;
+                }
+            }
+        });
+
+        // Form submissions
+        document.getElementById('signin-form').querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Signing In...
+            `;
+            submitBtn.disabled = true;
+
+            // Simulate authentication
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Redirect to chat interface
+                window.location.href = 'chat_interface.html';
+            }, 2000);
+        });
+
+        document.getElementById('signup-form').querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic password confirmation validation
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Creating Account...
+            `;
+            submitBtn.disabled = true;
+
+            // Simulate account creation
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Redirect to chat interface
+                window.location.href = 'chat_interface.html';
+            }, 2500);
+        });
+
+        // Social login handlers
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Google') || button.textContent.includes('Facebook')) {
+                button.addEventListener('click', function() {
+                    const provider = this.textContent.trim();
+                    alert(`${provider} login functionality will be implemented with actual authentication service.`);
+                });
+            }
+        });
+
+        // Fade-in animation
+        window.addEventListener('load', function() {
+            document.querySelector('main').classList.add('animate-fade-in-up');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Interface - FinAssist AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+
+    <script src="../js/dataStore.js"></script>
+
+</head>
+
+<body class="bg-background text-text-primary font-inter overflow-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60"
+            style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                        AI</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="landing_page.html"
+                        class="text-text-secondary hover:text-primary transition-smooth">Home</a>
+                    <a href="chat_interface.html"
+                        class="text-text-primary hover:text-secondary transition-smooth">Chat</a>
+                    <a href="sanction_letter_loan_status_page.html" id="navStatusLink"
+                        class="hidden text-text-secondary hover:text-accent transition-smooth font-medium">Loan
+                        Status</a>
+                    <a href="about.html" class="text-text-secondary hover:text-accent transition-smooth">About</a>
+                    <a href="contact_page.html"
+                        class="text-text-secondary hover:text-primary transition-smooth">Contact</a>
+                </div>
+
+                <!-- Close Chat Button -->
+                <button id="closeChatBtn" class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Interface Container -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in-up pointer-events-none">
+        <!-- Chat Window -->
+        <div id="chatWindow"
+            class="w-full max-w-4xl h-full max-h-[80vh] glass rounded-3xl shadow-glow-primary flex flex-col overflow-hidden transform transition-smooth-slow pointer-events-auto">
+            <!-- Chat Header -->
+            <div class="flex items-center justify-between p-6 border-b border-white/10">
+                <div class="flex items-center space-x-4">
+                    <div
+                        class="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-glow-primary animate-glow">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-text-primary">FinAssist AI</h2>
+                        <p class="text-sm text-text-secondary">Your Personal Loan Assistant</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
+                        <span class="text-xs text-secondary font-medium">Online</span>
+                    </div>
+                </div>
+
+                <!-- Window Controls -->
+                <div class="flex items-center space-x-2">
+                    <button id="restartBtn"
+                        class="p-2 px-3 rounded-lg glass-light hover:bg-surface-light text-xs font-medium text-text-secondary hover:text-primary transition-smooth flex items-center space-x-1"
+                        title="Start New Application">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span class="hidden sm:inline">New App</span>
+                    </button>
+                    <button id="minimizeBtn"
+                        class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth group">
+                        <svg class="w-5 h-5 group-hover:text-accent transition-smooth" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                        </svg>
+                    </button>
+                    <button id="maximizeBtn"
+                        class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth group">
+                        <svg class="w-5 h-5 group-hover:text-secondary transition-smooth" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                        </svg>
+                    </button>
+                    <a href="landing_page.html"
+                        class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth group">
+                        <svg class="w-5 h-5 group-hover:text-error transition-smooth" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-4 scroll-smooth">
+                <!-- Welcome Message -->
+                <div class="flex items-start space-x-3 animate-fade-in-up">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-glow-primary flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="glass-light rounded-2xl rounded-tl-sm p-4 max-w-md">
+                            <p class="text-text-primary">👋 Hello! I'm FinAssist AI, your personal loan assistant. I'm
+                                here to help you explore loan options, check eligibility, and guide you through the
+                                application process.</p>
+                        </div>
+                        <div class="flex items-center space-x-2 mt-2">
+                            <span class="text-xs text-text-muted">FinAssist AI</span>
+                            <span class="text-xs text-text-muted">•</span>
+                            <span class="text-xs text-text-muted" id="welcomeTime">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-3 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-glow-primary flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="glass-light rounded-2xl rounded-tl-sm p-4 max-w-md">
+                            <p class="text-text-primary">What type of loan are you looking for today? I can help you
+                                with:</p>
+                            <ul class="mt-2 space-y-1 text-sm text-text-secondary">
+                                <li>• Personal Loans (₹50,000 - ₹40,00,000)</li>
+                                <li>• Home Loans</li>
+                                <li>• Business Loans</li>
+                                <li>• Vehicle Loans</li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center space-x-2 mt-2">
+                            <span class="text-xs text-text-muted">FinAssist AI</span>
+                            <span class="text-xs text-text-muted">•</span>
+                            <span class="text-xs text-text-muted">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator (Hidden by default) -->
+                <div id="typingIndicator" class="flex items-start space-x-3 hidden">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-glow-primary flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="glass-light rounded-2xl rounded-tl-sm p-4 max-w-md">
+                            <div class="flex items-center space-x-1">
+                                <div class="w-2 h-2 bg-text-secondary rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-text-secondary rounded-full animate-bounce"
+                                    style="animation-delay: 0.1s;"></div>
+                                <div class="w-2 h-2 bg-text-secondary rounded-full animate-bounce"
+                                    style="animation-delay: 0.2s;"></div>
+                                <span class="text-text-secondary text-sm ml-2">FinAssist AI is typing...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="px-6 py-3 border-t border-white/10">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button"
+                        class="quick-action-btn px-4 py-2 glass-light rounded-xl text-sm text-text-secondary hover:text-primary hover:bg-primary/10 transition-smooth">
+                        Personal Loan
+                    </button>
+                    <button type="button"
+                        class="quick-action-btn px-4 py-2 glass-light rounded-xl text-sm text-text-secondary hover:text-secondary hover:bg-secondary/10 transition-smooth">
+                        Check Eligibility
+                    </button>
+                    <button type="button"
+                        class="quick-action-btn px-4 py-2 glass-light rounded-xl text-sm text-text-secondary hover:text-accent hover:bg-accent/10 transition-smooth">
+                        Interest Rates
+                    </button>
+                    <button type="button"
+                        class="quick-action-btn px-4 py-2 glass-light rounded-xl text-sm text-text-secondary hover:text-primary hover:bg-primary/10 transition-smooth">
+                        EMI Calculator
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Input Area -->
+            <div class="p-6 border-t border-white/10">
+                <div class="flex items-end space-x-4">
+                    <!-- Attachment Button -->
+                    <button type="button"
+                        class="p-3 glass-light rounded-2xl hover:bg-surface-light transition-smooth group">
+                        <svg class="w-5 h-5 group-hover:text-accent transition-smooth" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                        </svg>
+                    </button>
+
+                    <!-- Message Input -->
+                    <div class="flex-1 relative">
+                        <textarea id="messageInput" placeholder="Type your message here..."
+                            class="w-full px-4 py-3 glass-light rounded-2xl text-text-primary placeholder-text-muted resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-smooth min-h-[48px] max-h-32"
+                            rows="1"></textarea>
+                        <!-- Character Count -->
+                        <div class="absolute bottom-2 right-3 text-xs text-text-muted">
+                            <span id="charCount">0</span>/500
+                        </div>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button type="button" id="sendBtn"
+                        class="p-3 bg-gradient-primary rounded-2xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth-slow transform hover:scale-105 group disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5 text-white group-hover:translate-x-0.5 transition-smooth" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Input Hints -->
+                <div class="flex items-center justify-between mt-3 text-xs text-text-muted">
+                    <div class="flex items-center space-x-4">
+                        <span>Press Enter to send</span>
+                        <span>•</span>
+                        <span>Shift + Enter for new line</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                        <span>Secure & Encrypted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Optimization Overlay -->
+    <div class="md:hidden fixed inset-0 z-40 bg-background/95 backdrop-blur-sm"></div>
+
+    <!-- JavaScript for Chat Functionality -->
+    <script>
+        // Session Management
+        let sessionId = localStorage.getItem("finassist_session_id");
+        if (!sessionId) {
+            sessionId = crypto.randomUUID();
+            localStorage.setItem("finassist_session_id", sessionId);
+        }
+
+        // Chat functionality
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const charCount = document.getElementById('charCount');
+        const quickActionBtns = document.querySelectorAll('.quick-action-btn');
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 128) + 'px';
+
+            // Update character count
+            const count = this.value.length;
+            charCount.textContent = count;
+            charCount.style.color = count > 450 ? '#DC2626' : count > 400 ? '#D97706' : '#64748B';
+
+            // Enable/disable send button
+            sendBtn.disabled = count === 0 || count > 500;
+        });
+
+        // Send message function
+        async function sendMessage(message = null) {
+            const text = message || messageInput.value.trim();
+            if (!text || text.length > 500) return;
+
+            // Add user message
+            addMessage(text, 'user');
+
+            // Clear input
+            if (!message) {
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+                charCount.textContent = '0';
+                sendBtn.disabled = true;
+            }
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // AI response
+            try {
+                const reply = await generateAIResponse(text);
+                hideTypingIndicator();
+                addMessage(reply, 'ai');
+            } catch (err) {
+                hideTypingIndicator();
+                addMessage("I'm having trouble connecting to the server. Please ensure the backend is running.", 'ai');
+                console.error(err);
+            }
+        }
+
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            const isUser = sender === 'user';
+            const timestamp = new Date().toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            messageDiv.className = `flex items-start space-x-3 animate-fade-in-up ${isUser ? 'flex-row-reverse space-x-reverse' : ''}`;
+
+            messageDiv.innerHTML = `
+                <div class="w-10 h-10 ${isUser ? 'bg-gradient-accent' : 'bg-gradient-primary'} rounded-2xl flex items-center justify-center ${isUser ? 'shadow-glow-accent' : 'shadow-glow-primary'} flex-shrink-0">
+                    ${isUser ?
+                    '<svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>' :
+                    '<svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'
+                }
+                </div>
+                <div class="flex-1">
+                    <div class="glass-light rounded-2xl ${isUser ? 'rounded-tr-sm' : 'rounded-tl-sm'} p-4 max-w-md ${isUser ? 'ml-auto' : ''}">
+                        <p class="text-text-primary whitespace-pre-wrap">${text}</p>
+                    </div>
+                    <div class="flex items-center space-x-2 mt-2 ${isUser ? 'justify-end' : ''}">
+                        <span class="text-xs text-text-muted">${isUser ? 'You' : 'FinAssist AI'}</span>
+                        <span class="text-xs text-text-muted">•</span>
+                        <span class="text-xs text-text-muted">${timestamp}</span>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            typingIndicator.classList.remove('hidden');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Hide typing indicator
+        function hideTypingIndicator() {
+            typingIndicator.classList.add('hidden');
+        }
+
+        // Generate AI response via Backend API
+        async function generateAIResponse(userMessage) {
+            const response = await fetch("http://localhost:8000/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sessionId: sessionId, userMessage: userMessage })
+            });
+
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+
+            // Handle Sanction Packet
+            if (data.application) {
+                localStorage.setItem("finassist_latest_application", JSON.stringify(data.application));
+                // Update list
+                const list = JSON.parse(localStorage.getItem("finassist_applications") || "[]");
+                // Check if exists to avoid duplicates if re-fetched
+                if (!list.find(a => a.id === data.application.id)) {
+                    list.push(data.application);
+                    localStorage.setItem("finassist_applications", JSON.stringify(list));
+                }
+            }
+
+            return data.replyText;
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', () => sendMessage());
+
+        messageInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Quick action buttons
+        quickActionBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const action = this.textContent.trim();
+                sendMessage(action);
+            });
+        });
+
+        // Show Status Link if application exists
+        const latestApp = localStorage.getItem("finassist_latest_application");
+        if (latestApp) {
+            const navLink = document.getElementById('navStatusLink');
+            if (navLink) navLink.classList.remove('hidden');
+        }
+
+        // Restart Functionality
+        document.getElementById('restartBtn').addEventListener('click', function () {
+            if (confirm('Start a fresh application? This will clear your current chat.')) {
+                localStorage.removeItem('finassist_session_id');
+                window.location.reload();
+            }
+        });
+
+        // Window controls
+        document.getElementById('minimizeBtn').addEventListener('click', function () {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.transform = 'scale(0.8)';
+            chatWindow.style.opacity = '0.5';
+            setTimeout(() => {
+                chatWindow.style.transform = 'scale(1)';
+                chatWindow.style.opacity = '1';
+            }, 300);
+        });
+
+        document.getElementById('maximizeBtn').addEventListener('click', function () {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('max-w-4xl');
+            chatWindow.classList.toggle('max-w-full');
+            chatWindow.classList.toggle('max-h-[80vh]');
+            chatWindow.classList.toggle('h-full');
+        });
+
+        // Auto-focus on message input
+        messageInput.focus();
+
+        // Update welcome message timestamp
+        document.getElementById('welcomeTime').textContent = new Date().toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        // Mobile touch optimization
+        if (window.innerWidth < 768) {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.add('h-full', 'max-h-full', 'rounded-none');
+        }
+
+        // Parallax effect for floating orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.animate-pulse-slow');
+            const speed = 0.5;
+
+            parallax.forEach((element, index) => {
+                const yPos = -(scrolled * speed * (index + 1) * 0.1);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Initial Ping to wake/test backend (optional, silent)
+        // fetch("http://localhost:8000/api/applications/latest").catch(()=>{});
+    </script>
+
+</body>
+
+</html>
