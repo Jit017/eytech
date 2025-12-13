@@ -1,82 +1,92 @@
-# HTML
+# FinAssist AI - Loan Application System
 
-A modern HTML project utilizing Tailwind CSS for building responsive web applications with minimal setup.
+A modern HTML/Python project utilizing Tailwind CSS and FastAPI for an AI-powered loan application system.
 
 ## 🚀 Features
 
-- **HTML5** - Modern HTML structure with best practices
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
-- **Custom Components** - Pre-built component classes for buttons and containers
-- **NPM Scripts** - Easy-to-use commands for development and building
-- **Responsive Design** - Mobile-first approach for all screen sizes
+- **FinAssist AI** - Intelligent chatbot for loan eligibility and application.
+- **Admin Dashboard** - Real-time analytics, notifications, and application management.
+- **Sanction Letter** - Dynamic PDF generation with real-time interest rates.
+- **Backend API** - FastAPI server with SQLite database and Gemini/Groq LLM integration.
 
 ## 📋 Prerequisites
 
-- Node.js (v12.x or higher)
-- npm or yarn
+- **Node.js** (v12.x or higher)
+- **Python** (3.8 or higher)
+- **Git**
 
-## 🛠️ Installation
+## 🛠️ Installation & Setup
 
-1. Install dependencies:
+### 1. Clone the Repository
 ```bash
+git clone https://github.com/Jit017/eytech.git
+cd eytech
+git checkout prem
+```
+
+### 2. Backend Setup (Python)
+Open a terminal in the project root:
+```bash
+# Create virtual environment (optional but recommended)
+python -m venv venv
+# Windows
+.\venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+
+# Install dependencies
+pip install fastapi uvicorn requests python-multipart python-dotenv pydantic
+
+# Run the Backend Server
+python -m uvicorn backend.main:app --reload
+```
+*Port: `http://localhost:8000`*
+
+### 3. Frontend Setup (HTML/JS)
+Open a **new** terminal in the project root:
+```bash
+# Install dependencies
 npm install
-# or
-yarn install
-```
 
-2. Start the development server:
-```bash
+# Start the Development Server
 npm run dev
-# or
-yarn dev
 ```
+*Port: `http://localhost:3000`*
 
 ## 📁 Project Structure
 
 ```
-html_app/
-├── css/
-│   ├── tailwind.css   # Tailwind source file with custom utilities
-│   └── main.css       # Compiled CSS (generated)
-├── pages/             # HTML pages
-├── index.html         # Main entry point
-├── package.json       # Project dependencies and scripts
-└── tailwind.config.js # Tailwind CSS configuration
+eytech/
+├── backend/           # Python FastAPI Server
+│   ├── main.py        # API Routes & Database Logic
+│   └── gemini_vision.py # OCR Logic
+├── pages/             # Frontend HTML Pages
+│   ├── admin_dashboard.html
+│   ├── sanction_letter_loan_status_page.html
+│   └── ...
+├── js/                # Client-side Logic
+├── css/               # Styles (Tailwind)
+├── .env               # API Keys (Included for team access)
+└── README.md          # This file
 ```
+
+## 🔑 Configuration
+1.  Create a file named `.env` in the root directory.
+2.  Add your API keys (Get them from Google AI Studio / Groq Console):
+    ```env
+    GEMINI_API_KEY=your_api_key_here
+    # Optional
+    GROQ_API_KEY=your_groq_key_here
+    LLM_PROVIDER=gemini
+    ```
+**Note:** The `.env` file is git-ignored for security. Do not share your keys publically.
 
 ## 🎨 Styling
+This project uses **Tailwind CSS**. 
 
-This project uses Tailwind CSS for styling. Custom utility classes include:
+## 📱 Features to Test
+1.  **Chatbot**: Try applying for a loan via the chat interface.
+2.  **Admin Dashboard**: Log in (admin/admin123) and view analytics/applications.
+3.  **Real-Time Settings**: Go to Admin Settings, change the Interest Rate, and see it reflect on the Sanction Letter.
 
-
-## 🧩 Customization
-
-To customize the Tailwind configuration, edit the `tailwind.config.js` file:
-
-
-## 📦 Build for Production
-
-Build the CSS for production:
-
-```bash
-npm run build:css
-# or
-yarn build:css
-```
-
-## 📱 Responsive Design
-
-The app is built with responsive design using Tailwind CSS breakpoints:
-
-- `sm`: 640px and up
-- `md`: 768px and up
-- `lg`: 1024px and up
-- `xl`: 1280px and up
-- `2xl`: 1536px and up
-
-## 🙏 Acknowledgments
-
-- Built with [Rocket.new](https://rocket.new)
-- Powered by HTML and Tailwind CSS
-
-Built with ❤️ on Rocket.new
+Built for EY Techathon 3.0 🚀
