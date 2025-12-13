@@ -1,10 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinAssist AI Chatbot</title>
     <link rel="stylesheet" href="css/main.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#ff00ff',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body {
             margin: 0;
@@ -17,7 +32,7 @@
             height: 100vh;
             color: white;
         }
-        
+
         .redirect-container {
             text-align: center;
             background: rgba(255, 255, 255, 0.1);
@@ -26,20 +41,20 @@
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
-        
+
         .logo {
             font-size: 2.5rem;
             font-weight: bold;
             margin-bottom: 20px;
             color: #fff;
         }
-        
+
         .loading-text {
             font-size: 1.2rem;
             margin-bottom: 30px;
             opacity: 0.9;
         }
-        
+
         .spinner {
             width: 50px;
             height: 50px;
@@ -49,12 +64,17 @@
             animation: spin 1s linear infinite;
             margin: 0 auto;
         }
-        
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
-        
+
         .redirect-info {
             margin-top: 20px;
             font-size: 0.9rem;
@@ -62,9 +82,11 @@
         }
     </style>
 
-<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
-<script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+    <script type="module"
+        src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
 </head>
+
 <body>
     <div class="redirect-container">
         <div class="logo">FinAssist AI</div>
@@ -75,19 +97,20 @@
 
     <script>
         // Redirect to the landing page after a brief loading animation
-        setTimeout(function() {
+        setTimeout(function () {
             window.location.href = 'pages/landing_page.html';
         }, 2000);
-        
+
         // Fallback redirect in case of any issues
-        window.addEventListener('load', function() {
-            setTimeout(function() {
+        window.addEventListener('load', function () {
+            setTimeout(function () {
                 if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
                     window.location.replace('pages/landing_page.html');
                 }
             }, 2500);
         });
     </script>
-<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+    <script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
 </body>
+
 </html>
