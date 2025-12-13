@@ -1,0 +1,3 @@
+Uploading test image...
+Status Code: 200
+Request Error: 'charmap' codec can't encode character '\u274c' in position 55: character maps to <undefined>

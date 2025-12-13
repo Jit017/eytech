@@ -1,0 +1,8 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pypdf
+python-multipart
+Pillow
+pytesseract
+python-dotenv
+

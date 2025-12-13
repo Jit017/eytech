@@ -1,0 +1,11 @@
+Status Code: 200
+Response Reply: ✅ **Document Uploaded!**
+
+I've extracted the following details from your real_test_pan.png:
+- **PAN:** BNZPM2501F
+- **Name:** D MANIKANDAN
+- **DOB:** 16-07-1986
+
+Details verified. ✅
+
+**Next Step:** Which city do you currently live in?

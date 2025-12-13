@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Status - FinAssist AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script type="module"
+        src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+    <script src="../js/dataStore.js"></script>
+</head>
+
+<body class="bg-background text-text-primary font-inter overflow-x-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60"
+            style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                        AI</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-6">
+                    <a href="chat_interface.html"
+                        class="text-text-secondary hover:text-primary transition-smooth flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        <span class="hidden md:block">Chat Assistant</span>
+                    </a>
+                    <a href="landing_page.html"
+                        class="text-text-secondary hover:text-accent transition-smooth flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span class="hidden md:block">Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Status Header -->
+            <div id="status-header" class="text-center mb-12">
+                <!-- Dynamic Status Will Be Inserted Here -->
+            </div>
+
+            <!-- Loan Details Card -->
+            <div id="loan-details" class="glass-light rounded-3xl p-8 mb-8 shadow-glow-primary">
+                <!-- Dynamic Loan Details Will Be Inserted Here -->
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="glass-light rounded-3xl p-8 mb-8">
+                <h3 class="text-xl font-semibold text-text-primary mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Application Timeline
+                </h3>
+
+                <div class="relative">
+                    <div class="absolute left-4 top-0 h-full w-0.5 bg-gradient-primary opacity-50"></div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center shadow-glow-primary relative z-10">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary">Application Submitted</h4>
+                                <p class="text-text-secondary text-sm">January 10, 2025 - 2:30 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center shadow-glow-primary relative z-10">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary">AI Analysis Completed</h4>
+                                <p class="text-text-secondary text-sm">January 10, 2025 - 2:35 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center shadow-glow-primary relative z-10">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-primary">Credit Verification</h4>
+                                <p class="text-text-secondary text-sm">January 10, 2025 - 2:40 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div id="final-step-icon"
+                                class="w-8 h-8 rounded-full flex items-center justify-center relative z-10">
+                                <!-- Dynamic icon based on approval status -->
+                            </div>
+                            <div>
+                                <h4 id="final-step-title" class="font-semibold text-text-primary"></h4>
+                                <p class="text-text-secondary text-sm">January 10, 2025 - 2:45 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="action-buttons" class="text-center space-y-4">
+                <!-- Dynamic Action Buttons Will Be Inserted Here -->
+            </div>
+
+            <!-- Contact Support -->
+            <div class="glass-light rounded-3xl p-6 mt-8 text-center">
+                <h3 class="text-lg font-semibold text-text-primary mb-2">Need Assistance?</h3>
+                <p class="text-text-secondary mb-4">Our loan specialists are here to help you with any questions</p>
+                <div class="flex items-center justify-center space-x-6">
+                    <a href="tel:1800-123-4567"
+                        class="flex items-center space-x-2 text-primary hover:text-primary-400 transition-smooth">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>1800-123-4567</span>
+                    </a>
+                    <a href="mailto:support@finassist.ai"
+                        class="flex items-center space-x-2 text-secondary hover:text-secondary-400 transition-smooth">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Email Support</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Animation Container -->
+    <div id="success-animation" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <script>
+        let globalSettings = { interest_rate: '10.99' };
+
+        async function fetchSettings() {
+            try {
+                const res = await fetch('http://localhost:8000/api/settings');
+                if (res.ok) globalSettings = await res.json();
+            } catch (e) { console.error("Failed to fetch settings", e); }
+        }
+
+        function mapToViewModel(app) {
+            // Priority: App Specific > Global Settings > Default
+            const rate = app.interestRate || app.roi || globalSettings.interest_rate || 10.99;
+            return {
+                status: app.decision || 'approved',
+                applicationId: app.id || 'FA-XXXX',
+                applicantName: app.customerName || 'Valued Customer',
+                loanAmount: app.amount || app.loanAmount || 0,
+                sanctionedAmount: app.sanctionedAmount || app.amount || 0,
+                interestRate: rate,
+                tenure: app.tenure || 36,
+                loanType: app.loanType || 'Personal Loan',
+                creditScore: app.creditScore || 720,
+                monthlyEMI: app.monthlyEMI || app.emi || 0,
+                processingFee: app.processingFee || Math.round((app.amount || 0) * 0.01),
+                disbursementDate: (app.disbursementDate || app.createdAt || new Date().toISOString()).slice(0, 10),
+                city: app.city || 'unknown'
+            };
+        }
+
+        // Initialize page based on loan status
+        function initializePage() {
+            if (!loanData) {
+                document.getElementById('status-header').innerHTML = `
+                    <div class="animate-fade-in-up">
+                        <h1 class="text-3xl font-bold text-text-primary mb-2">No recent loan application found.</h1>
+                        <p class="text-text-secondary text-lg">Start from FinAssist AI chat to create a new application.</p>
+                    </div>
+                `;
+                document.getElementById('loan-details').classList.add('hidden');
+                document.getElementById('action-buttons').classList.add('hidden');
+                return;
+            }
+
+            if (loanData.status === 'approved') {
+                renderApprovedStatus();
+                triggerSuccessAnimation();
+            } else if (loanData.status === 'request_docs') {
+                renderRequestDocsStatus();
+            } else if (loanData.status === 'pending') {
+                renderPendingStatus();
+            } else {
+                renderRejectedStatus();
+            }
+        }
+
+        function renderApprovedStatus() {
+            // Status Header
+            document.getElementById('status-header').innerHTML = `
+                <div class="animate-fade-in-up">
+                    <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-glow-primary success-glow">
+                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-4">
+                        <span class="bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">Congratulations!</span>
+                    </h1>
+                    <h2 class="text-2xl font-semibold text-text-primary mb-2">Your Loan Has Been Approved</h2>
+                    <p class="text-text-secondary text-lg">Application ID: ${loanData.applicationId}</p>
+                </div>
+            `;
+
+            // Loan Details
+            document.getElementById('loan-details').innerHTML = `
+                <h3 class="text-2xl font-semibold text-text-primary mb-6 text-center">Loan Sanction Details</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-surface rounded-2xl p-6 border border-white/10">
+                        <h4 class="text-sm font-medium text-text-secondary mb-2">Sanctioned Amount</h4>
+                        <p class="text-3xl font-bold text-primary">₹${loanData.sanctionedAmount.toLocaleString()}</p>
+                    </div>
+                    
+                    <div class="bg-surface rounded-2xl p-6 border border-white/10">
+                        <h4 class="text-sm font-medium text-text-secondary mb-2">Interest Rate</h4>
+                        <p class="text-3xl font-bold text-secondary">${loanData.interestRate}% p.a.</p>
+                    </div>
+                    
+                    <div class="bg-surface rounded-2xl p-6 border border-white/10">
+                        <h4 class="text-sm font-medium text-text-secondary mb-2">Loan Tenure</h4>
+                        <p class="text-3xl font-bold text-accent">${loanData.tenure} months</p>
+                    </div>
+                    
+                    <div class="bg-surface rounded-2xl p-6 border border-white/10">
+                        <h4 class="text-sm font-medium text-text-secondary mb-2">Monthly EMI</h4>
+                        <p class="text-3xl font-bold text-text-primary">₹${loanData.monthlyEMI.toLocaleString()}</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+                    <h4 class="text-lg font-semibold text-text-primary mb-4">Additional Details</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="text-text-secondary">Loan Type:</span>
+                            <span class="text-text-primary font-medium ml-2">${loanData.loanType}</span>
+                        </div>
+                        <div>
+                            <span class="text-text-secondary">Credit Score:</span>
+                            <span class="text-green-500 font-medium ml-2">${loanData.creditScore}</span>
+                        </div>
+                        <div>
+                            <span class="text-text-secondary">Processing Fee:</span>
+                            <span class="text-text-primary font-medium ml-2">₹${loanData.processingFee.toLocaleString()}</span>
+                        </div>
+                        <div>
+                            <span class="text-text-secondary">Expected Disbursement:</span>
+                            <span class="text-text-primary font-medium ml-2">${loanData.disbursementDate}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Final timeline step
+            document.getElementById('final-step-icon').innerHTML = `
+                <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-glow-primary">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            `;
+            document.getElementById('final-step-title').textContent = 'Loan Approved';
+
+            // Action Buttons
+            document.getElementById('action-buttons').innerHTML = `
+                <button onclick="downloadSanctionLetter()" class="inline-flex items-center px-8 py-4 bg-gradient-primary text-white font-semibold rounded-2xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth-slow transform hover:scale-105 group">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Download Sanction Letter</span>
+                    <div id="download-progress" class="ml-3 hidden">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </div>
+                </button>
+                
+                <div class="mt-4 space-x-4">
+                    <button onclick="acceptLoanTerms()" class="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-smooth">
+                        Accept Loan Terms
+                    </button>
+                    <button onclick="scheduleDisbursement()" class="px-6 py-3 bg-gradient-secondary text-white font-semibold rounded-xl hover:shadow-glow-secondary transition-smooth">
+                        Schedule Disbursement
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderRejectedStatus() {
+            // Status Header
+            document.getElementById('status-header').innerHTML = `
+                <div class="animate-fade-in-up">
+                    <div class="w-24 h-24 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-4">
+                        <span class="text-text-primary">Application Status</span>
+                    </h1>
+                    <h2 class="text-2xl font-semibold text-red-500 mb-2">Loan Application Not Approved</h2>
+                    <p class="text-text-secondary text-lg">Application ID: ${loanData.applicationId}</p>
+                </div>
+            `;
+
+            // Loan Details
+            document.getElementById('loan-details').innerHTML = `
+                <h3 class="text-2xl font-semibold text-text-primary mb-6 text-center">Application Details</h3>
+                
+                <div class="bg-gradient-to-r from-red-500/10 to-red-600/10 rounded-2xl p-6 border border-red-500/20 mb-6">
+                    <h4 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-3 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        Why wasn't my loan approved?
+                    </h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>Credit score below minimum requirement (Current: ${loanData.creditScore}, Required: 750+)</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>Debt-to-income ratio exceeds acceptable limits</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>Insufficient employment history verification</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+                    <h4 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        How to improve your chances
+                    </h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Improve your credit score by paying bills on time and reducing debt</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Provide additional income documentation or co-applicant details</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Consider applying for a smaller loan amount</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Wait 30 days before reapplying to allow credit score improvements</span>
+                        </li>
+                    </ul>
+                </div>
+            `;
+
+            // Final timeline step
+            document.getElementById('final-step-icon').innerHTML = `
+                <div class="w-8 h-8 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </div>
+            `;
+            document.getElementById('final-step-title').textContent = 'Application Not Approved';
+
+            // Action Buttons
+            document.getElementById('action-buttons').innerHTML = `
+                <div class="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-2xl p-6 border border-amber-500/20 mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Ready to try again?</h3>
+                    <p class="text-text-secondary mb-4">Improve your credit profile and reapply in 30 days with better chances of approval</p>
+                </div>
+                
+                <div class="space-x-4">
+                    <button onclick="scheduleCallback()" class="px-8 py-4 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth transform hover:scale-105">
+                        Schedule Callback
+                    </button>
+                    <button onclick="exploreCreditImprovement()" class="px-8 py-4 bg-gradient-secondary text-white font-semibold rounded-xl hover:shadow-glow-secondary transition-smooth">
+                        Credit Improvement Tips
+                    </button>
+                </div>
+                
+                <p class="text-text-muted text-sm mt-4">You can reapply after 30 days. We'll notify you when you're eligible.</p>
+            `;
+        }
+
+        function renderPendingStatus() {
+            // Status Header
+            document.getElementById('status-header').innerHTML = `
+                 <div class="animate-fade-in-up">
+                      <div class="w-24 h-24 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                           <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                           </svg>
+                      </div>
+                      <h1 class="text-4xl font-bold mb-4">
+                           <span class="text-text-primary">Application Submitted</span>
+                      </h1>
+                      <h2 class="text-2xl font-semibold text-yellow-500 mb-2">Under Review</h2>
+                      <p class="text-text-secondary text-lg">Application ID: ${loanData.applicationId}</p>
+                 </div>
+             `;
+
+            // Loan Details
+            document.getElementById('loan-details').innerHTML = `
+                  <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-2xl p-8 border border-yellow-500/20 text-center">
+                       <h3 class="text-xl font-semibold text-text-primary mb-2">Your application is being reviewed by a Loan Officer.</h3>
+                       <p class="text-text-secondary">Please check back later for your Sanction Letter.</p>
+                       <p class="text-text-secondary mt-4">Estimated Waiting Time: 2-4 Hours</p>
+                  </div>
+             `;
+
+            // Timeline
+            document.getElementById('final-step-icon').innerHTML = `
+                 <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center animate-pulse">
+                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                     </svg>
+                 </div>
+             `;
+            document.getElementById('final-step-title').textContent = 'Waiting for Approval';
+
+            // Action Buttons
+            document.getElementById('action-buttons').innerHTML = `
+                 <button onclick="window.location.reload()" class="px-8 py-4 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth">
+                     Check Status
+                 </button>
+             `;
+        }
+
+        function triggerSuccessAnimation() {
+            // Confetti animation
+            const duration = 3000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#3B82F6', '#10B981', '#F59E0B']
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#3B82F6', '#10B981', '#F59E0B']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Glow border animation
+            setTimeout(() => {
+                document.getElementById('loan-details').classList.add('animate-glow-border');
+            }, 1000);
+        }
+
+        function downloadSanctionLetter() {
+            const button = event.target.closest('button');
+            const progress = document.getElementById('download-progress');
+            const originalText = button.innerHTML;
+
+            // Show loading state
+            progress.classList.remove('hidden');
+            button.disabled = true;
+
+            // Simulate PDF generation
+            setTimeout(() => {
+                generatePDF();
+
+                // Reset button
+                progress.classList.add('hidden');
+                button.disabled = false;
+                button.innerHTML = originalText;
+
+                // Show success message
+                showNotification('Sanction letter downloaded successfully!', 'success');
+            }, 2000);
+        }
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // PDF Header
+            doc.setFontSize(20);
+            doc.setFont(undefined, 'bold');
+            doc.text('LOAN SANCTION LETTER', 105, 30, { align: 'center' });
+
+            // Company Logo/Header
+            doc.setFontSize(16);
+            doc.setFont(undefined, 'bold');
+            doc.text('FinAssist AI - Powered by Tata Capital', 105, 45, { align: 'center' });
+
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'normal');
+            doc.text('Date: ' + new Date().toLocaleDateString(), 20, 65);
+            doc.text('Application ID: ' + (loanData?.applicationId || 'FA-XXXX'), 20, 75);
+
+            // Applicant Details
+            doc.setFont(undefined, 'bold');
+            doc.text('Dear ' + (loanData?.applicantName || 'Valued Customer') + ',', 20, 95);
+
+            doc.setFont(undefined, 'normal');
+            doc.text('We are pleased to inform you that your loan application has been approved.', 20, 110);
+
+            // Loan Details
+            doc.setFont(undefined, 'bold');
+            doc.text('LOAN DETAILS:', 20, 130);
+
+            doc.setFont(undefined, 'normal');
+            const details = [
+                'Loan Type: ' + (loanData?.loanType || 'Personal Loan'),
+                'Sanctioned Amount: Rs. ' + (loanData?.sanctionedAmount || 0).toLocaleString(),
+                'Interest Rate: ' + (loanData?.interestRate || 0) + '% per annum',
+                'Loan Tenure: ' + (loanData?.tenure || 0) + ' months',
+                'Monthly EMI: Rs. ' + (loanData?.monthlyEMI || 0).toLocaleString(),
+                'Processing Fee: Rs. ' + (loanData?.processingFee || 0).toLocaleString(),
+                'Expected Disbursement: ' + (loanData?.disbursementDate || '')
+            ];
+
+            let yPos = 145;
+            details.forEach(detail => {
+                doc.text(detail, 25, yPos);
+                yPos += 10;
+            });
+
+            // Terms and Conditions
+            doc.setFont(undefined, 'bold');
+            doc.text('TERMS & CONDITIONS:', 20, yPos + 15);
+
+            doc.setFont(undefined, 'normal');
+            const terms = [
+                '1. This sanction is valid for 30 days from the date of issue.',
+                '2. Final disbursement is subject to completion of documentation.',
+                '3. Interest rate is subject to change as per RBI guidelines.',
+                '4. Processing fee is non-refundable.',
+                '5. Please contact our loan officer for next steps.'
+            ];
+
+            yPos += 30;
+            terms.forEach(term => {
+                doc.text(term, 25, yPos);
+                yPos += 8;
+            });
+
+            // Footer
+            doc.setFont(undefined, 'bold');
+            doc.text('For any queries, contact us at:', 20, yPos + 20);
+            doc.setFont(undefined, 'normal');
+            doc.text('Phone: 1800-123-4567 | Email: support@finassist.ai', 20, yPos + 30);
+
+            doc.text('Thank you for choosing FinAssist AI', 105, yPos + 50, { align: 'center' });
+
+            // Save the PDF
+            doc.save('Sanction_Letter_' + loanData.applicationId + '.pdf');
+        }
+
+        function acceptLoanTerms() {
+            showNotification('Loan terms accepted successfully! You will be contacted for next steps.', 'success');
+        }
+
+        function scheduleDisbursement() {
+            showNotification('Disbursement scheduled! You will receive a confirmation email shortly.', 'success');
+        }
+
+        function scheduleCallback() {
+            showNotification('Callback scheduled! Our loan specialist will contact you within 24 hours.', 'info');
+        }
+
+        function exploreCreditImprovement() {
+            alert('Credit improvement resources will be sent to your registered email address.');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-lg z-50 animate-slide-in ${type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+                } text-white`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('animate-slide-out');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Custom animations for success effects
+        const style = document.createElement('style');
+        style.textContent = `
+            .success-glow {
+                animation: success-pulse 2s infinite;
+            }
+            
+            @keyframes success-pulse {
+                0%, 100% { 
+                    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+                }
+                50% { 
+                    box-shadow: 0 0 30px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.3);
+                }
+            }
+            
+            .animate-glow-border {
+                animation: glow-border 3s ease-in-out;
+            }
+            
+            @keyframes glow-border {
+                0% { 
+                    border-color: rgba(59, 130, 246, 0.2);
+                }
+                50% { 
+                    border-color: rgba(59, 130, 246, 0.8);
+                    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+                }
+                100% { 
+                    border-color: rgba(59, 130, 246, 0.2);
+                }
+            }
+            
+            .animate-slide-in {
+                animation: slide-in 0.3s ease-out;
+            }
+            
+            .animate-slide-out {
+                animation: slide-out 0.3s ease-in;
+            }
+            
+            @keyframes slide-in {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slide-out {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize page on load
+        // Initialize page on load with async fetch
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Priority: Fetch Settings First
+            await fetchSettings();
+
+            // 1. Try Backend
+            try {
+                const res = await fetch("http://localhost:8000/api/applications/latest");
+                if (res.ok) {
+                    const data = await res.json();
+                    loanData = mapToViewModel(data);
+                }
+            } catch (e) { console.log('Backend unreachable, trying localStorage'); }
+
+            // 2. Fallback to localStorage
+            if (!loanData) {
+                try {
+                    const local = localStorage.getItem("finassist_latest_application");
+                    if (local) loanData = mapToViewModel(JSON.parse(local));
+                } catch (e) { }
+            }
+
+            // 3. Last resort legacy store
+            if (!loanData && window.finassistDataStore?.getLatestApplication) {
+                const legacy = window.finassistDataStore.getLatestApplication();
+                if (legacy) loanData = mapToViewModel(legacy);
+            }
+
+            initializePage();
+        });
+    </script>
+    <script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+
+</html>

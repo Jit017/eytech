@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - FinAssist AI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+
+    <script type="module"
+        src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinassist4613back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+    <script src="../js/dataStore.js"></script>
+</head>
+
+<body class="bg-background text-text-primary font-inter overflow-x-hidden">
+    <!-- Background Particles -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-primary rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-3 h-3 bg-secondary rounded-full animate-float opacity-40"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-1.5 h-1.5 bg-accent rounded-full animate-float opacity-50"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-60 left-1/3 w-2.5 h-2.5 bg-primary-400 rounded-full animate-float opacity-30"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-60 right-1/4 w-2 h-2 bg-secondary-400 rounded-full animate-float opacity-45"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-10 w-1 h-1 bg-accent-400 rounded-full animate-float opacity-60"
+            style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Floating Glowing Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-primary rounded-full opacity-10 blur-xl animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-accent rounded-full opacity-8 blur-2xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-secondary rounded-full opacity-12 blur-xl animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">FinAssist
+                        AI</span>
+                    <span class="px-2 py-1 bg-gradient-accent text-white text-xs rounded-full font-medium">Admin</span>
+                </div>
+
+                <!-- Admin Controls -->
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button onclick="toggleNotifications()"
+                            class="p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth relative">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 17h5l-5 5-5-5h5zm0 0V7a2 2 0 012-2h4a2 2 0 012 2v4m-10 10H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v10" />
+                            </svg>
+                            <span id="notification-dot"
+                                class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse hidden"></span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">AD</span>
+                        </div>
+                        <div class="hidden md:block">
+                            <p class="text-sm font-medium text-text-primary">Admin User</p>
+                            <p class="text-xs text-text-secondary">NBFC Manager</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSidebar()"
+                        class="md:hidden p-2 rounded-lg glass-light hover:bg-surface-light transition-smooth">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Layout -->
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="hidden md:block w-64 glass-light border-r border-white/10 relative z-10">
+            <div class="p-6">
+                <nav class="space-y-2">
+                    <a href="#" onclick="showDashboardView()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-gradient-primary text-white shadow-glow-primary">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" onclick="showChatSessions()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        <span>Chat Sessions</span>
+                    </a>
+                    <a href="#" onclick="showApplicationsView()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Applications</span>
+                    </a>
+                    <a href="#" onclick="showCustomersView()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="#" onclick="showAnalyticsView()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" onclick="showSettingsView()"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-smooth">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 relative z-10">
+            <div class="p-6">
+                <!-- Dashboard Header -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-text-primary mb-2">Admin Dashboard</h1>
+                    <p class="text-text-secondary">Monitor AI performance and customer activity</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-applications">1,247</h3>
+                        <p class="text-text-secondary text-sm">Total Applications</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-secondary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center shadow-glow-secondary">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+8.3%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="approval-rate">68.2%</h3>
+                        <p class="text-text-secondary text-sm">Approval Rate</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-accent transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center shadow-glow-accent">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+15.7%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-disbursed">₹24.8Cr</h3>
+                        <p class="text-text-secondary text-sm">Total Disbursed</p>
+                    </div>
+
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+22.1%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="active-chats">156</h3>
+                        <p class="text-text-secondary text-sm">Active Chat Sessions</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Loan Approvals Chart -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold text-text-primary">Loan Approvals Per Day</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 text-xs bg-primary text-white rounded-lg">7D</button>
+                                <button
+                                    class="px-3 py-1 text-xs text-text-secondary hover:text-text-primary">30D</button>
+                                <button
+                                    class="px-3 py-1 text-xs text-text-secondary hover:text-text-primary">90D</button>
+                            </div>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="approvalsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Application Status Distribution -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">Application Status Distribution</h3>
+                        <div class="h-64">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-500" id="stat-approved-count">0</div>
+                                <div class="text-sm text-text-secondary">Approved</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-500" id="stat-rejected-count">0</div>
+                                <div class="text-sm text-text-secondary">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="glass-light rounded-3xl p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6">Filter Applications</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">City</label>
+                            <select id="city-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Cities</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="pune">Pune</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Loan Type</label>
+                            <select id="loan-type-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Types</option>
+                                <option value="personal">Personal Loan</option>
+                                <option value="home">Home Loan</option>
+                                <option value="auto">Auto Loan</option>
+                                <option value="business">Business Loan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Credit Score Range</label>
+                            <select id="credit-score-filter"
+                                class="w-full px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth">
+                                <option value>All Scores</option>
+                                <option value="800+">800+</option>
+                                <option value="750-799">750-799</option>
+                                <option value="700-749">700-749</option>
+                                <option value="650-699">650-699</option>
+                                <option value="600-649">600-649</option>
+                                <option value="<600">Below 600</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-end">
+                            <button onclick="applyFilters()"
+                                class="w-full px-4 py-2 bg-gradient-primary text-white font-semibold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Applications Table -->
+                <div class="glass-light rounded-3xl overflow-hidden">
+                    <div class="p-6 border-b border-white/10">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-semibold text-text-primary">Recent Applications</h3>
+                            <div class="flex items-center space-x-2">
+                                <input type="text" placeholder="Search applications..."
+                                    class="px-3 py-2 bg-surface border border-white/10 rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/50 transition-smooth" />
+                                <button
+                                    class="px-4 py-2 bg-gradient-secondary text-white font-medium rounded-xl hover:shadow-glow-secondary transition-smooth">
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Application
+                                        ID</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Customer
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Loan Type
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Amount</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Credit Score
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Status</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Date</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applications-table-body" class="divide-y divide-white/10">
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security Check
+        const authToken = localStorage.getItem('finassist_admin_token');
+        if (!authToken) {
+            window.location.href = 'login.html';
+        }
+
+        // Initialize components
+        let revenueChart = null;
+        let applications = [];
+
+        async function loadData() {
+            try {
+                // 1. Backend with Auth
+                const res = await fetch("http://localhost:8000/api/applications", {
+                    headers: {
+                        "Authorization": `Bearer ${authToken}`
+                    }
+                });
+
+                if (res.status === 401) {
+                    localStorage.removeItem('finassist_admin_token');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (res.ok) {
+                    applications = await res.json();
+
+                    // Fetch Active Sessions Count
+                    try {
+                        const sessRes = await fetch("http://localhost:8000/api/sessions", {
+                            headers: { "Authorization": `Bearer ${authToken}` }
+                        });
+                        if (sessRes.ok) {
+                            const sessions = await sessRes.json();
+                            const now = new Date();
+                            // Filter for sessions active in last 24 hours
+                            const active = sessions.filter(s => {
+                                const lastActive = new Date(s.updated_at);
+                                return (now - lastActive) < (24 * 60 * 60 * 1000);
+                            });
+                            window.activeSessionsCount = active.length;
+                        } else {
+                            window.activeSessionsCount = 0;
+                        }
+                    } catch (e) {
+                        console.error("Failed to fetch sessions", e);
+                        window.activeSessionsCount = 0;
+                    }
+
+                    console.log("Loaded apps from backend:", applications.length);
+                    // Normalize shape after loading
+                    applications = applications.map(app => ({
+                        id: app.id,
+                        customer: app.customerName || app.applicantName || 'Customer',
+                        phone: app.phone || '',
+                        loanType: app.loanType || 'Personal Loan',
+                        amount: app.amount || app.loanAmount || 0,
+                        creditScore: app.creditScore || 720,
+                        status: app.decision === 'reject' ? 'rejected' : (app.decision || app.status || 'pending'),
+                        date: (app.createdAt || app.disbursementDate || new Date().toISOString()).slice(0, 10),
+                        city: app.city || 'unknown'
+                    }));
+                    return;
+                }
+            } catch (e) { console.error("Backend fetch error", e); }
+
+            // 2. LocalStorage Fallback (Only use if we can't hit backend, but warn)
+            // Ideally Admin data should be secure and NOT in localstorage, but for prototype fallback:
+            try {
+                const local = localStorage.getItem("finassist_applications");
+                if (local) {
+                    applications = JSON.parse(local);
+                    console.log("Loaded apps from localStorage (Fallback!):", applications.length);
+                    updateDashboard();
+                }
+            } catch (e) { }
+        }
+
+        // This function will be called after data is loaded
+        function updateDashboard() {
+            // Normalize shape
+            applications = applications.map(app => ({
+                id: app.id,
+                customer: app.customerName || app.applicantName || 'Customer',
+                phone: app.phone || '',
+                loanType: app.loanType || 'Personal Loan',
+                amount: app.amount || app.loanAmount || 0,
+                creditScore: app.creditScore || 720,
+                status: app.decision === 'reject' ? 'rejected' : (app.decision || app.status || 'pending'),
+                date: (app.createdAt || app.disbursementDate || new Date().toISOString()).slice(0, 10),
+                city: app.city || 'unknown'
+            }));
+        }
+
+        function computeMetrics() {
+            const apps = applications;
+            const total = apps.length;
+            const approved = apps.filter(a => a.status === 'approved').length;
+            const rejected = apps.filter(a => a.status === 'reject' || a.status === 'rejected').length;
+            const docsPending = apps.filter(a => a.status === 'request_docs').length;
+            const approvalRate = total ? Math.round((approved / total) * 1000) / 10 : 0;
+
+            return { total, approved, rejected, docsPending, approvalRate };
+        }
+
+        function buildChartSeries() {
+            const countsByDay = {};
+            const apps = applications;
+            const today = new Date();
+
+            // last 7 days
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const key = d.toISOString().slice(0, 10);
+                countsByDay[key] = 0;
+            }
+
+            apps.forEach(app => {
+                const key = (app.date || '').slice(0, 10);
+                if (countsByDay[key] !== undefined && (app.status === 'approved' || app.status === 'request_docs')) {
+                    countsByDay[key] += 1;
+                }
+            });
+
+            const labels = Object.keys(countsByDay);
+            const approvals = Object.values(countsByDay);
+            return { labels, approvals };
+        }
+
+        // Initialize dashboard
+        async function initializeDashboard() {
+            await loadData();
+            renderApplicationsTable();
+            initializeCharts();
+            updateMetrics();
+        }
+
+        function logout() {
+            localStorage.removeItem('finassist_admin_token');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        initializeDashboard();
+
+        function renderApplicationsTable() {
+            const tbody = document.getElementById('applications-table-body');
+            tbody.innerHTML = '';
+
+            if (!applications.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="px-6 py-6 text-center text-text-secondary">
+                            No real applications yet — chat with FinAssist AI to create some!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            applications.forEach(app => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-surface/50 transition-smooth';
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 text-sm font-medium text-primary">
+                        <a href="#" onclick="viewApplication('${app.id}')" class="hover:underline">${app.id}</a>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div>
+                            <div class="text-sm font-medium text-text-primary">${app.customer}</div>
+                            <div class="text-sm text-text-secondary">${app.phone}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-text-primary">${app.loanType}</td>
+                    <td class="px-6 py-4 text-sm font-medium text-text-primary">₹${app.amount.toLocaleString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-medium ${app.creditScore >= 750 ? 'text-green-500' : app.creditScore >= 650 ? 'text-yellow-500' : 'text-red-500'}">
+                            ${app.creditScore}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusClass(app.status)}">
+                            ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-text-secondary">${formatDate(app.date)}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center space-x-2">
+                            ${app.status === 'pending' ? `
+                            <button onclick="approveApplication('${app.id}')" class="px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-lg hover:bg-green-600 transition-smooth">
+                                Approve
+                            </button>
+                            ` : ''}
+                            <button onclick="viewApplication('${app.id}')" class="p-1 text-text-secondary hover:text-primary transition-smooth">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                            <button onclick="editApplication('${app.id}')" class="p-1 text-text-secondary hover:text-secondary transition-smooth">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'approved': return 'bg-green-100 text-green-800';
+                case 'rejected': return 'bg-red-100 text-red-800';
+                case 'pending': return 'bg-yellow-100 text-yellow-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function initializeCharts() {
+            // Loan Approvals Chart
+            const approvalsCtx = document.getElementById('approvalsChart').getContext('2d');
+            new Chart(approvalsCtx, {
+                type: 'line',
+                data: {
+                    labels: buildChartSeries().labels,
+                    datasets: [{
+                        label: 'Approvals',
+                        data: buildChartSeries().approvals,
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Status Distribution Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+
+            // Calculate dynamic counts
+            const approvedCount = applications.filter(a => a.status === 'approved').length;
+            const rejectedCount = applications.filter(a => a.status === 'rejected' || a.status === 'reject').length;
+            const pendingCount = applications.filter(a => a.status === 'pending' || a.status === 'request_docs').length;
+
+            new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Approved', 'Rejected', 'Pending'],
+                    datasets: [{
+                        data: [approvedCount, rejectedCount, pendingCount],
+                        backgroundColor: [
+                            '#10B981',
+                            '#EF4444',
+                            '#F59E0B'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#9CA3AF',
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateMetrics() {
+            const { total, approved, rejected, docsPending, approvalRate } = computeMetrics();
+
+            animateCounter('total-applications', total);
+            animateCounter('approval-rate', approvalRate, '%');
+            animateCounter('active-chats', window.activeSessionsCount || 0);
+
+            // Update disbursed amount to sum of approved amounts
+            const disbursed = applications
+                .filter(a => a.status === 'approved')
+                .reduce((sum, a) => sum + (a.amount || 0), 0);
+            document.getElementById('total-disbursed').textContent = `₹${(disbursed / 10000000).toFixed(1)}Cr`;
+
+            // Update Chart Stats
+            const statApproved = document.getElementById('stat-approved-count');
+            const statRejected = document.getElementById('stat-rejected-count');
+            if (statApproved) statApproved.textContent = approved;
+            if (statRejected) statRejected.textContent = rejected;
+        }
+
+        function animateCounter(elementId, targetValue, suffix = '') {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 2000;
+            const increment = targetValue / (duration / 16);
+            let currentValue = startValue;
+
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue) + suffix;
+            }, 16);
+        }
+
+        function applyFilters() {
+            const city = document.getElementById('city-filter').value;
+            const loanType = document.getElementById('loan-type-filter').value;
+            const creditScore = document.getElementById('credit-score-filter').value;
+
+            // Filter logic would go here
+            console.log('Applying filters:', { city, loanType, creditScore });
+            showNotification('Filters applied successfully!', 'success');
+        }
+
+        function viewApplication(applicationId) {
+            // This would typically open a modal or navigate to a detail page
+            showNotification(`Viewing application ${applicationId}`, 'info');
+        }
+
+        function editApplication(applicationId) {
+            // This would typically open an edit modal
+            showNotification(`Editing application ${applicationId}`, 'info');
+        }
+
+        async function approveApplication(appId) {
+            try {
+                const res = await fetch(`http://localhost:8000/api/applications/${appId}/approve`, {
+                    method: 'POST',
+                    headers: { "Authorization": `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    showNotification('Application Approved!', 'success');
+                    await loadData();
+                    renderApplicationsTable();
+                    updateMetrics();
+                } else {
+                    const err = await res.json();
+                    showNotification(err.detail || 'Failed to approve', 'error');
+                }
+            } catch (e) { console.error(e); showNotification('Error approving', 'error'); }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-lg z-50 animate-slide-in ${type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+                } text-white`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('animate-slide-out');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Custom animations
+        const style = document.createElement('style');
+        style.textContent = `
+            .animate-slide-in {
+                animation: slide-in 0.3s ease-out;
+            }
+            
+            .animate-slide-out {
+                animation: slide-out 0.3s ease-in;
+            }
+            
+            @keyframes slide-in {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slide-out {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+
+            /* Scrollbar for chat */
+            .scrollbar-thin::-webkit-scrollbar {
+                width: 6px;
+            }
+            .scrollbar-thin::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+            }
+            .scrollbar-thin::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 3px;
+            }
+        `;
+        document.head.appendChild(style);
+
+        async function showChatSessions() {
+            // Highlight active link (simple toggle)
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+
+            // This is a bit hacky for prototype, ideally use IDs
+            links[1].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[1].classList.remove('text-text-secondary');
+
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-text-primary mb-2">Chat Sessions</h1>
+                        <p class="text-text-secondary">Monitor real-time customer conversations</p>
+                    </div>
+                    <button onclick="initializeDashboard()" class="px-4 py-2 bg-surface border border-white/10 rounded-xl text-text-primary hover:bg-surface-light transition-smooth">
+                        Back to Dashboard
+                    </button>
+                </div>
+                <div class="glass-light rounded-3xl overflow-hidden min-h-[500px] flex justify-center items-center" id="chat-sessions-container">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                </div>
+            `;
+
+            try {
+                const res = await fetch("http://localhost:8000/api/sessions", {
+                    headers: { "Authorization": `Bearer ${authToken}` }
+                });
+
+                if (res.ok) {
+                    const sessions = await res.json();
+                    renderChatSessions(sessions);
+                } else {
+                    showNotification('Failed to load sessions', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                showNotification('Error loading sessions', 'error');
+            }
+        }
+
+        function renderChatSessions(sessions) {
+            const container = document.getElementById('chat-sessions-container');
+            container.classList.remove('flex', 'justify-center', 'items-center');
+
+            if (sessions.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-text-secondary">No active chat sessions found.</div>`;
+                return;
+            }
+
+            let html = `
+                <table class="w-full">
+                    <thead class="bg-surface/50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Session ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Customer</th>
+                            <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">State</th>
+                            <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Last Active</th>
+                            <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10">
+            `;
+
+            sessions.forEach(s => {
+                html += `
+                    <tr class="hover:bg-surface/50 transition-smooth">
+                        <td class="px-6 py-4 text-sm font-medium text-primary">${s.session_id.substring(0, 12)}...</td>
+                        <td class="px-6 py-4 text-sm text-text-primary">${s.customer_name}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-800">
+                                ${s.state}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-text-secondary">${new Date(s.updated_at).toLocaleString()}</td>
+                        <td class="px-6 py-4">
+                            <button onclick="viewChat('${s.session_id}')" class="px-3 py-1 bg-gradient-primary text-white text-xs font-bold rounded-lg hover:shadow-glow-primary transition-smooth">
+                                View Chat
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        async function viewChat(sessionId) {
+            // Create Modal
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in";
+            modal.innerHTML = `
+                <div class="bg-surface border border-white/10 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+                    <div class="p-4 border-b border-white/10 flex justify-between items-center bg-surface-light">
+                        <div>
+                            <h3 class="font-bold text-text-primary">Chat History</h3>
+                            <p class="text-xs text-text-secondary">Session: ${sessionId}</p>
+                        </div>
+                        <button onclick="this.closest('.fixed').remove()" class="text-text-secondary hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-background scrollbar-thin" id="chat-messages-area">
+                        <div class="flex justify-center"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>
+                    </div>
+                    <div class="p-4 border-t border-white/10 bg-surface-light flex items-center space-x-2">
+                        <input type="text" disabled placeholder="Admin reply not supported yet..." class="flex-1 px-3 py-2 bg-background border border-white/10 rounded-xl text-text-muted text-sm" />
+                        <button disabled class="px-4 py-2 bg-primary/50 text-white/50 font-medium rounded-xl cursor-not-allowed">Send</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            try {
+                const res = await fetch(`http://localhost:8000/api/sessions/${sessionId}/messages`, {
+                    headers: { "Authorization": `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    const messages = await res.json();
+                    const chatArea = modal.querySelector('#chat-messages-area');
+                    chatArea.innerHTML = '';
+
+                    if (messages.length === 0) {
+                        chatArea.innerHTML = '<div class="text-center text-text-secondary text-sm my-4">No messages recorded.</div>';
+                    }
+
+                    messages.forEach(msg => {
+                        const isUser = msg.sender === 'user';
+                        const div = document.createElement('div');
+                        div.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+                        div.innerHTML = `
+                            <div class="max-w-[70%] rounded-2xl px-4 py-2 text-sm ${isUser ? 'bg-primary text-white rounded-tr-none' : 'bg-surface-light text-text-primary border border-white/10 rounded-tl-none'}">
+                                <p>${msg.message}</p>
+                                <p class="text-[10px] opacity-70 mt-1 text-right">${new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                            </div>
+                        `;
+                        chatArea.appendChild(div);
+                    });
+
+                    // Scroll to bottom
+                    chatArea.scrollTop = chatArea.scrollHeight;
+                }
+            } catch (e) {
+                showNotification('Error fetching messages', 'error');
+            }
+        }
+
+
+        function showApplicationsView() {
+            // Highlight active link
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+
+            // Activate Applications Link (Index 2)
+            links[2].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[2].classList.remove('text-text-secondary');
+
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-text-primary mb-2">Applications Management</h1>
+                        <p class="text-text-secondary">Review and manage all loan applications</p>
+                    </div>
+                    <button onclick="initializeDashboard()" class="px-4 py-2 bg-surface border border-white/10 rounded-xl text-text-primary hover:bg-surface-light transition-smooth">
+                        Back to Dashboard
+                    </button>
+                </div>
+                
+                <div class="glass-light rounded-3xl overflow-hidden">
+                     <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                        <div class="flex space-x-4">
+                             <div class="text-sm text-text-secondary">Total: <span class="text-white font-bold">${applications.length}</span></div>
+                             <div class="text-sm text-text-secondary">Pending: <span class="text-yellow-400 font-bold">${applications.filter(a => a.status === 'pending').length}</span></div>
+                        </div>
+                     </div>
+                     <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">ID</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Applicant</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">City</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Amount</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Score</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Status</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10">
+                                ${applications.map(app => `
+                                    <tr class="hover:bg-surface/50 transition-smooth">
+                                        <td class="px-6 py-4 text-sm font-medium text-primary">${app.id}</td>
+                                        <td class="px-6 py-4 text-sm text-text-primary">
+                                            <div class="font-bold">${app.customer}</div>
+                                            <div class="text-xs text-text-secondary">${app.loanType}</div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-text-secondary">${app.city}</td>
+                                        <td class="px-6 py-4 text-sm font-medium text-text-primary">₹${app.amount.toLocaleString()}</td>
+                                        <td class="px-6 py-4">
+                                            <span class="text-sm font-medium ${app.creditScore >= 750 ? 'text-green-500' : app.creditScore >= 650 ? 'text-yellow-500' : 'text-red-500'}">
+                                                ${app.creditScore}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusClass(app.status)}">
+                                                ${app.status.toUpperCase()}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-2">
+                                                <button onclick="viewApplicationDetails('${app.id}')" class="p-2 bg-surface hover:bg-primary hover:text-white rounded-lg transition-smooth border border-white/10" title="View Details">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                                </button>
+                                                ${app.status === 'pending' ? `
+                                                <button onclick="approveApplication('${app.id}')" class="px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-lg hover:bg-green-600 transition-smooth">
+                                                    Approve
+                                                </button>
+                                                ` : ''}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                     </div>
+                </div>
+            `;
+        }
+
+        async function viewApplicationDetails(appId) {
+            // Find the full app object from the 'applications' array
+            // Optimization: 'applications' currently holds normalized data. To get FULL detail (like breakdown), we might need to fetch from backend or just use available fields.
+            // For now, we utilize the fields we mapped.
+
+            const app = applications.find(a => a.id === appId);
+            if (!app) {
+                showNotification("Application not found", "error");
+                return;
+            }
+
+            // Create Modal
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in";
+            modal.innerHTML = `
+                <div class="bg-surface border border-white/10 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+                    <div class="p-6 border-b border-white/10 flex justify-between items-center bg-surface-light">
+                        <div>
+                            <h3 class="text-xl font-bold text-text-primary">Application Details</h3>
+                            <p class="text-sm text-text-secondary">ID: ${app.id}</p>
+                        </div>
+                        <button onclick="this.closest('.fixed').remove()" class="text-text-secondary hover:text-white transition-smooth">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 overflow-y-auto space-y-6">
+                        <!-- Status Section -->
+                        <div class="flex items-center space-x-4 p-4 bg-surface-light rounded-xl border border-white/5">
+                            <div class="flex-1">
+                                <div class="text-xs text-text-secondary uppercase tracking-wider mb-1">Current Status</div>
+                                <span class="px-3 py-1 text-sm font-bold rounded-full ${getStatusClass(app.status)}">
+                                    ${app.status.toUpperCase()}
+                                </span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-text-secondary uppercase tracking-wider mb-1">Date Applied</div>
+                                <div class="text-text-primary font-medium">${formatDate(app.date)}</div>
+                            </div>
+                        </div>
+
+                        <!-- Applicant Info -->
+                        <div>
+                            <h4 class="text-primary font-semibold mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                Applicant Information
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">Name</div>
+                                    <div class="font-medium text-text-primary">${app.customer}</div>
+                                </div>
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">City</div>
+                                    <div class="font-medium text-text-primary">${app.city}</div>
+                                </div>
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">Phone</div>
+                                    <div class="font-medium text-text-primary">${app.phone || 'N/A'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Financial Info -->
+                        <div>
+                            <h4 class="text-primary font-semibold mb-3 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/></svg>
+                                Loan Details
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">Requested Amount</div>
+                                    <div class="font-medium text-text-primary">₹${app.amount.toLocaleString()}</div>
+                                </div>
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">Credit Score</div>
+                                    <div class="font-medium ${app.creditScore >= 750 ? 'text-green-500' : 'text-yellow-500'}">${app.creditScore}</div>
+                                </div>
+                                <div class="p-3 bg-surface/50 rounded-lg">
+                                    <div class="text-xs text-text-secondary">Loan Type</div>
+                                    <div class="font-medium text-text-primary">${app.loanType}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border-t border-white/10 bg-surface-light flex justify-end space-x-3">
+                         <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 text-text-secondary hover:text-white transition-smooth">Close</button>
+                         ${app.status === 'pending' ? `
+                             <button onclick="approveApplication('${app.id}'); this.closest('.fixed').remove();" class="px-4 py-2 bg-green-500 text-white font-bold rounded-xl hover:bg-green-600 transition-smooth shadow-glow-primary">
+                                Approve Application
+                             </button>
+                         ` : ''}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+
+
+        // Alias for dashboard navigation
+        function showDashboardView() {
+            // Highlight active link
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+            links[0].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[0].classList.remove('text-text-secondary');
+
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <!-- Dashboard Header -->
+                <div class="mb-8 animate-slide-in">
+                    <h1 class="text-3xl font-bold text-text-primary mb-2">Admin Dashboard</h1>
+                    <p class="text-text-secondary">Monitor AI performance and customer activity</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-slide-in">
+                    <!-- Card 1 -->
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow-primary">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-applications">0</h3>
+                        <p class="text-text-secondary text-sm">Total Applications</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-secondary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center shadow-glow-secondary">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+8.3%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="approval-rate">0%</h3>
+                        <p class="text-text-secondary text-sm">Approval Rate</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-accent transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center shadow-glow-accent">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+15.7%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="total-disbursed">₹0</h3>
+                        <p class="text-text-secondary text-sm">Total Disbursed</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass-light rounded-2xl p-6 hover:shadow-glow-primary transition-smooth-slow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <span class="text-green-500 text-sm font-medium">+22.1%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-text-primary mb-1" id="active-chats">0</h3>
+                        <p class="text-text-secondary text-sm">Active Chat Sessions</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Loan Approvals Chart -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold text-text-primary">Loan Approvals Per Day</h3>
+                             <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 text-xs bg-primary text-white rounded-lg">7D</button>
+                                <button class="px-3 py-1 text-xs text-text-secondary hover:text-text-primary">30D</button>
+                            </div>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="approvalsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Application Status Distribution -->
+                    <div class="glass-light rounded-3xl p-6">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">Status Distribution</h3>
+                        <div class="h-64">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-500" id="stat-approved-count">0</div>
+                                <div class="text-sm text-text-secondary">Approved</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-500" id="stat-rejected-count">0</div>
+                                <div class="text-sm text-text-secondary">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                 <!-- Recent Applications Table Container (Populated by renderApplicationsTable) -->
+                <div class="glass-light rounded-3xl overflow-hidden mb-8">
+                    <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                         <h2 class="text-xl font-bold text-text-primary">Recent Applications</h2>
+                         <button onclick="showApplicationsView()" class="text-sm text-primary hover:text-secondary transition-smooth">View All</button>
+                    </div>
+                     <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Ref ID</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Applicant</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Loan Type</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Amount</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Score</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Status</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Date</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10" id="applications-table-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            initializeDashboard();
+        }
+
+        function showCustomersView() {
+            // Highlight active link
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+
+            // Activate Customers Link (Index 3)
+            links[3].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[3].classList.remove('text-text-secondary');
+
+            // Aggregate Data
+            const customers = {};
+            applications.forEach(app => {
+                if (!customers[app.customer]) {
+                    customers[app.customer] = {
+                        name: app.customer,
+                        totalApps: 0,
+                        totalAmount: 0,
+                        lastActive: app.date,
+                        status: 'Active',
+                        apps: [],
+                        city: app.city
+                    };
+                }
+                customers[app.customer].totalApps++;
+                customers[app.customer].totalAmount += app.amount;
+                customers[app.customer].apps.push(app);
+                if (new Date(app.date) > new Date(customers[app.customer].lastActive)) {
+                    customers[app.customer].lastActive = app.date;
+                }
+            });
+
+            const customerList = Object.values(customers);
+
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-text-primary mb-2">Customer Management</h1>
+                        <p class="text-text-secondary">Directory of all registered loan applicants</p>
+                    </div>
+                </div>
+                
+                <div class="glass-light rounded-3xl overflow-hidden">
+                     <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                        <div class="flex space-x-4">
+                             <div class="text-sm text-text-secondary">Unique Customers: <span class="text-white font-bold">${customerList.length}</span></div>
+                        </div>
+                     </div>
+                     <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Customer</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">City</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Total Applications</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Total Value</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Last Active</th>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10">
+                                ${customerList.map(c => `
+                                    <tr class="hover:bg-surface/50 transition-smooth">
+                                        <td class="px-6 py-4 text-sm font-medium text-primary">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">
+                                                    ${c.name.charAt(0)}
+                                                </div>
+                                                <span>${c.name}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-text-secondary">${c.city}</td>
+                                        <td class="px-6 py-4 text-sm text-text-primary">${c.totalApps}</td>
+                                        <td class="px-6 py-4 text-sm text-white font-medium">₹${c.totalAmount.toLocaleString()}</td>
+                                        <td class="px-6 py-4 text-sm text-text-secondary">${formatDate(c.lastActive)}</td>
+                                        <td class="px-6 py-4">
+                                            <button onclick="viewCustomerProfile('${c.name}')" class="text-accent hover:text-white transition-smooth text-sm font-medium">View Profile</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                     </div>
+                </div>
+            `;
+        }
+
+        function viewCustomerProfile(customerName) {
+            // Re-aggregate because passing large objects in HTML attributes is messy. 
+            const customerApps = applications.filter(a => a.customer === customerName);
+
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in";
+            modal.innerHTML = `
+                <div class="bg-surface border border-white/10 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+                    <div class="p-6 border-b border-white/10 flex justify-between items-center bg-surface-light">
+                        <div>
+                            <h3 class="text-xl font-bold text-text-primary">${customerName}</h3>
+                            <p class="text-sm text-text-secondary">Customer Profile</p>
+                        </div>
+                        <button onclick="this.closest('.fixed').remove()" class="text-text-secondary hover:text-white transition-smooth">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 overflow-y-auto">
+                        <h4 class="text-lg font-semibold text-text-primary mb-4">Application History</h4>
+                        <div class="space-y-4">
+                            ${customerApps.map(app => `
+                                <div class="p-4 bg-surface/50 rounded-xl border border-white/5 flex justify-between items-center">
+                                    <div>
+                                        <div class="text-sm text-primary font-bold mb-1">${app.loanType} Loan</div>
+                                        <div class="text-xs text-text-secondary">Applied: ${formatDate(app.date)}</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-white font-medium">₹${app.amount.toLocaleString()}</div>
+                                        <span class="text-xs px-2 py-0.5 rounded-full ${getStatusClass(app.status)}">${app.status.toUpperCase()}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+             `;
+            document.body.appendChild(modal);
+        }
+
+        function showAnalyticsView() {
+            // Highlight active link
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+            links[4].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[4].classList.remove('text-text-secondary');
+
+            // --- Data Aggregation ---
+            // 1. Loan Type Distribution
+            const typeCounts = {};
+            applications.forEach(app => {
+                const type = app.loanType || 'Personal Loan';
+                typeCounts[type] = (typeCounts[type] || 0) + 1;
+            });
+            const typeLabels = Object.keys(typeCounts);
+            const typeData = Object.values(typeCounts);
+
+            // 2. Risk Profile (Credit Scores)
+            const riskCounts = { 'Very High (>750)': 0, 'Low (650-750)': 0, 'High Risk (<650)': 0 };
+            applications.forEach(app => {
+                const score = app.creditScore;
+                if (score >= 750) riskCounts['Very High (>750)']++;
+                else if (score >= 650) riskCounts['Low (650-750)']++;
+                else riskCounts['High Risk (<650)']++;
+            });
+
+            // 3. Geographic Distribution (Top 5 Cities)
+            const cityCounts = {};
+            applications.forEach(app => {
+                const city = app.city || 'Unknown';
+                cityCounts[city] = (cityCounts[city] || 0) + 1;
+            });
+            const sortedCities = Object.entries(cityCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const cityLabels = sortedCities.map(i => i[0]);
+            const cityData = sortedCities.map(i => i[1]);
+
+            // --- HTML Rendering ---
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <div class="mb-8 flex justify-between items-center animate-slide-in">
+                    <div>
+                        <h1 class="text-3xl font-bold text-text-primary mb-2">Advanced Analytics</h1>
+                        <p class="text-text-secondary">Deep dive into portfolio performance and demographics</p>
+                    </div>
+                </div>
+
+                <!-- KPI Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-slide-in" style="animation-delay: 0.1s">
+                    <div class="glass-light p-6 rounded-2xl border border-white/5">
+                        <div class="text-text-secondary text-sm mb-2">Portfolio Health</div>
+                        <div class="text-3xl font-bold text-white mb-1">
+                             ${((riskCounts['Very High (>750)'] / (applications.length || 1)) * 100).toFixed(1)}%
+                        </div>
+                        <div class="text-xs text-green-400">High Credit Score Applicants</div>
+                    </div>
+                    <div class="glass-light p-6 rounded-2xl border border-white/5">
+                        <div class="text-text-secondary text-sm mb-2">Top Loan Product</div>
+                        <div class="text-3xl font-bold text-white mb-1">
+                            ${Object.keys(typeCounts).length ? Object.keys(typeCounts).reduce((a, b) => typeCounts[a] > typeCounts[b] ? a : b) : 'N/A'}
+                        </div>
+                        <div class="text-xs text-blue-400">Most Popular Category</div>
+                    </div>
+                     <div class="glass-light p-6 rounded-2xl border border-white/5">
+                        <div class="text-text-secondary text-sm mb-2">Geographic Reach</div>
+                        <div class="text-3xl font-bold text-white mb-1">${Object.keys(cityCounts).length} Cities</div>
+                        <div class="text-xs text-purple-400">Total Coverge Area</div>
+                    </div>
+                </div>
+
+                <!-- Charts Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 animate-slide-in" style="animation-delay: 0.2s">
+                    <div class="glass-light p-6 rounded-3xl border border-white/5">
+                        <h3 class="text-xl font-bold text-text-primary mb-6">Loan Type Distribution</h3>
+                        <div class="h-64 relative"><canvas id="typeChart"></canvas></div>
+                    </div>
+                    <div class="glass-light p-6 rounded-3xl border border-white/5">
+                        <h3 class="text-xl font-bold text-text-primary mb-6">Applicant Risk Profile</h3>
+                        <div class="h-64 relative"><canvas id="riskChart"></canvas></div>
+                    </div>
+                    <div class="lg:col-span-2 glass-light p-6 rounded-3xl border border-white/5">
+                        <h3 class="text-xl font-bold text-text-primary mb-6">Top Cities by Volume</h3>
+                         <div class="h-64 relative"><canvas id="cityChart"></canvas></div>
+                    </div>
+                </div>
+            `;
+
+            // --- Chart Initialization ---
+            new Chart(document.getElementById('typeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: typeLabels,
+                    datasets: [{ data: typeData, backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#9CA3AF' } } } }
+            });
+
+            new Chart(document.getElementById('riskChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(riskCounts),
+                    datasets: [{ label: 'Applicants', data: Object.values(riskCounts), backgroundColor: ['#10B981', '#3B82F6', '#EF4444'], borderRadius: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9CA3AF' } }, x: { grid: { display: false }, ticks: { color: '#9CA3AF' } } }, plugins: { legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('cityChart'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: cityLabels,
+                    datasets: [{ label: 'Applications', data: cityData, backgroundColor: 'rgba(139, 92, 246, 0.6)', borderColor: '#8B5CF6', borderWidth: 1, borderRadius: 4 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9CA3AF' } }, y: { grid: { display: false }, ticks: { color: '#9CA3AF' } } }, plugins: { legend: { display: false } } }
+            });
+        }
+
+        // Create Notifications Logic
+        function generateNotifications() {
+            const alerts = [];
+
+            // 1. Pending Apps
+            const pending = applications.filter(a => a.status === 'pending');
+            pending.forEach(a => {
+                alerts.push({
+                    title: 'New Application',
+                    desc: `${a.customer} applied for ₹${(a.amount || 0).toLocaleString()}`,
+                    time: 'Just now',
+                    icon: '📝',
+                    color: 'text-blue-400'
+                });
+            });
+
+            // 2. High Value
+            const highValue = applications.filter(a => a.amount > 500000 && a.status === 'pending');
+            highValue.forEach(a => {
+                alerts.push({
+                    title: 'High Value Request',
+                    desc: `₹${a.amount.toLocaleString()} requested by ${a.customer}`,
+                    time: 'Review Priority',
+                    icon: '💰',
+                    color: 'text-yellow-400'
+                });
+            });
+
+            // 3. High Risk
+            const highRisk = applications.filter(a => a.creditScore < 650 && a.status !== 'rejected');
+            highRisk.forEach(a => {
+                alerts.push({
+                    title: 'High Risk Applicant',
+                    desc: `${a.customer} has low credit score (${a.creditScore})`,
+                    time: 'Attention Needed',
+                    icon: '⚠️',
+                    color: 'text-red-400'
+                });
+            });
+
+            return alerts;
+        }
+
+        function toggleNotifications() {
+            const existing = document.getElementById('notification-dropdown');
+            if (existing) {
+                existing.remove();
+                return;
+            }
+
+            const alerts = generateNotifications();
+
+            const dropdown = document.createElement('div');
+            dropdown.id = 'notification-dropdown';
+            dropdown.className = "absolute top-20 right-10 w-80 bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in z-50";
+            dropdown.innerHTML = `
+                <div class="p-4 border-b border-white/10 flex justify-between items-center bg-surface-light">
+                    <h3 class="font-bold text-text-primary">Notifications</h3>
+                    <span class="text-xs bg-primary/20 text-primary px-2 py-1 rounded-full">${alerts.length} New</span>
+                </div>
+                <div class="max-h-96 overflow-y-auto">
+                    ${alerts.length === 0 ? `
+                        <div class="p-8 text-center text-text-secondary">
+                            <p>No new notifications</p>
+                        </div>
+                    ` : alerts.map(alert => `
+                        <div class="p-4 border-b border-white/5 hover:bg-white/5 transition-smooth cursor-pointer">
+                            <div class="flex items-start space-x-3">
+                                <div class="text-lg">${alert.icon}</div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white ${alert.color}">${alert.title}</div>
+                                    <div class="text-xs text-text-secondary mb-1">${alert.desc}</div>
+                                    <div class="text-[10px] text-text-muted uppercase tracking-wider">${alert.time}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="p-2 bg-surface-light text-center">
+                    <button onclick="this.closest('#notification-dropdown').remove()" class="text-xs text-text-secondary hover:text-white">Close</button>
+                </div>
+            `;
+
+            // Close on click outside
+            setTimeout(() => {
+                document.addEventListener('click', function close(e) {
+                    if (!dropdown.contains(e.target) && !e.target.closest('button[onclick="toggleNotifications()"]')) {
+                        dropdown.remove();
+                        document.removeEventListener('click', close);
+                    }
+                });
+            }, 0);
+
+            document.body.appendChild(dropdown);
+        }
+
+        function showSettingsView() {
+            // Highlight active link
+            const links = document.querySelectorAll('nav a');
+            links.forEach(l => l.classList.remove('bg-gradient-primary', 'text-white', 'shadow-glow-primary'));
+            links.forEach(l => l.classList.add('text-text-secondary', 'hover:text-text-primary'));
+            links[5].classList.add('bg-gradient-primary', 'text-white', 'shadow-glow-primary');
+            links[5].classList.remove('text-text-secondary');
+
+            const contentDiv = document.querySelector('.flex-1 .p-6');
+            contentDiv.innerHTML = `
+                <div class="mb-8 animate-slide-in">
+                    <h1 class="text-3xl font-bold text-text-primary mb-2">System Settings</h1>
+                    <p class="text-text-secondary">Configure system parameters and admin preferences</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-slide-in" style="animation-delay: 0.1s">
+                    
+                    <!-- System Configuration -->
+                    <div class="glass-light p-6 rounded-3xl border border-white/5">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2 bg-blue-500/20 rounded-lg text-blue-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-primary">System Parameters</h3>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Base Interest Rate (%)</label>
+                                <input type="number" value="10.5" class="w-full bg-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-smooth">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Max Loan Cap (₹)</label>
+                                <input type="text" value="50,00,000" class="w-full bg-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-smooth">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Auto-Approval Threshold (Credit Score)</label>
+                                <div class="relative">
+                                    <input type="range" min="600" max="900" value="750" class="w-full accent-primary" oninput="this.nextElementSibling.innerText = this.value">
+                                    <span class="absolute right-0 -top-6 text-primary font-bold">750</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Preferences -->
+                    <div class="glass-light p-6 rounded-3xl border border-white/5">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2 bg-yellow-500/20 rounded-lg text-yellow-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5zm0 0V7a2 2 0 012-2h4a2 2 0 012 2v4m-10 10H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v10"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-primary">Notifications</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-surface/30 rounded-xl border border-white/5">
+                                <div>
+                                    <div class="font-medium text-white">Email Alerts</div>
+                                    <div class="text-xs text-text-secondary">Receive daily summaries</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-surface border border-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-surface/30 rounded-xl border border-white/5">
+                                <div>
+                                    <div class="font-medium text-white">SMS Notifications</div>
+                                    <div class="text-xs text-text-secondary">Instant alerts for high-value loans</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-surface border border-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Settings -->
+                    <div class="lg:col-span-2 glass-light p-6 rounded-3xl border border-white/5">
+                         <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2 bg-purple-500/20 rounded-lg text-purple-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-primary">Admin Profile</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Full Name</label>
+                                <input type="text" value="Admin User" class="w-full bg-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-smooth">
+                            </div>
+                             <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Email Address</label>
+                                <input type="email" value="admin@finassist.ai" class="w-full bg-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-smooth">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end animate-slide-in" style="animation-delay: 0.2s">
+                    <button onclick="saveSettings()" class="px-8 py-3 bg-gradient-primary text-white font-bold rounded-xl shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth transform hover:scale-105">
+                        Save Changes
+                    </button>
+                </div>
+            `;
+        }
+
+        function saveSettings() {
+            const btn = document.querySelector('button[onclick="saveSettings()"]');
+            const originalText = btn.innerText;
+
+            // Loading State
+            btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white inline mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Saving...`;
+            btn.disabled = true;
+
+            // Simulate API Call
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showNotification('Settings saved successfully!', 'success');
+            }, 1000);
+        }
+
+        function updateNotificationDot() {
+            const alerts = generateNotifications();
+            const dot = document.getElementById('notification-dot');
+            if (dot) {
+                if (alerts.length > 0) dot.classList.remove('hidden');
+                else dot.classList.add('hidden');
+            }
+        }
+
+        // Initialize dashboard on load
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initializeDashboard();
+            updateNotificationDot();
+        });
+    </script>
+    <script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+
+</html>
+```

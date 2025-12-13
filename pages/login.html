@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - FinAssist</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-background font-inter h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse-slow">
+        </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="relative z-10 w-full max-w-md p-8 glass rounded-3xl shadow-glow-primary">
+        <div class="text-center mb-8">
+            <div
+                class="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-glow-primary mx-auto mb-4">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-text-primary">Admin Access</h2>
+            <p class="text-text-secondary mt-2">Please sign in to continue</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-text-secondary mb-2">Username</label>
+                <input type="text" id="username"
+                    class="w-full px-4 py-3 glass-light rounded-xl text-text-primary placeholder-text-muted focus:ring-2 focus:ring-primary/50 focus:outline-none transition-smooth"
+                    placeholder="Enter username" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-text-secondary mb-2">Password</label>
+                <input type="password" id="password"
+                    class="w-full px-4 py-3 glass-light rounded-xl text-text-primary placeholder-text-muted focus:ring-2 focus:ring-primary/50 focus:outline-none transition-smooth"
+                    placeholder="••••••••" required>
+            </div>
+
+            <div id="errorMsg" class="hidden text-error text-sm text-center bg-error/10 py-2 rounded-lg">
+                Invalid credentials
+            </div>
+
+            <button type="submit" id="loginBtn"
+                class="w-full py-3 bg-gradient-primary text-white rounded-xl font-medium shadow-glow-primary hover:shadow-glow-primary-strong transition-smooth transform hover:scale-[1.02]">
+                Sign In
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const error = document.getElementById('errorMsg');
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-pulse">Verifying...</span>';
+            error.classList.add('hidden');
+
+            try {
+                const res = await fetch('http://localhost:8000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: user, password: pass })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('finassist_admin_token', data.token);
+                    window.location.href = 'admin_dashboard.html';
+                } else {
+                    throw new Error('Invalid');
+                }
+            } catch (err) {
+                error.textContent = "Invalid username or password";
+                error.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+
+</html>
